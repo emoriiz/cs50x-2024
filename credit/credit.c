@@ -14,12 +14,18 @@ int main(void)
     int sum = 0;
     int count = 0;
     bool isSecond = false;
+    int firstTwoDigits = 0;
 
     while (number > 0)
     {
         int digit = number % 10;
         number /= 10;
         count++;
+
+        if (count == 2)
+        {
+            firstTwoDigits = digit * 10 + number % 10;
+        }
 
         if (isSecond)
         {
@@ -42,7 +48,6 @@ int main(void)
 
     if (isValid && (count == 13 || count == 15 || count == 16))
     {
-        int firstTwoDigits = number / 10;
         if (firstTwoDigits == 34 || firstTwoDigits == 37)
         {
             printf("AMEX\n");
@@ -65,3 +70,4 @@ int main(void)
         printf("INVALID\n");
     }
 }
+
