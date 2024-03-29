@@ -1,5 +1,5 @@
-#include <cs50.h>
 #include <stdio.h>
+#include <cs50.h>
 
 int main(void)
 {
@@ -11,24 +11,56 @@ int main(void)
     }
     while (number <= 0);
 
-    int counter = 0;
+    int sum = 0;
+    int count = 0;
+    bool isSecond = false;
 
-    while (number >= 10)
+    while (number > 0)
     {
+        int digit = number % 10;
         number /= 10;
-        counter++;
+        count++;
+
+        if (isSecond)
+        {
+            digit *= 2;
+            while (digit > 0)
+            {
+                sum += digit % 10;
+                digit /= 10;
+            }
+        }
+        else
+        {
+            sum += digit;
+        }
+
+        isSecond = !isSecond;
     }
 
-    if(number == 5)
+    bool isValid = (sum % 10 == 0);
+
+    if (isValid && (count == 13 || count == 15 || count == 16))
     {
-        printf("MASTERCARD\n");
-    } else if(number == 4)
-    {
-        printf("VISA\n");
-    } else if(number == 3)
-    {
-        printf("AMAX\n");
-    } else
+        int firstTwoDigits = number / 10;
+        if (firstTwoDigits == 34 || firstTwoDigits == 37)
+        {
+            printf("AMEX\n");
+        }
+        else if (firstTwoDigits >= 51 && firstTwoDigits <= 55)
+        {
+            printf("MASTERCARD\n");
+        }
+        else if (firstTwoDigits / 10 == 4)
+        {
+            printf("VISA\n");
+        }
+        else
+        {
+            printf("INVALID\n");
+        }
+    }
+    else
     {
         printf("INVALID\n");
     }
