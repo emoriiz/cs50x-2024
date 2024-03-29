@@ -12,29 +12,42 @@ int main(void)
     }
     while (change < 0);
 
-    coins += change / 25;
-    change -= (change % 25);
+    while (change >= 25)
+    {
+        change -= 25;
+        coins++;
+    }
 
     printf("coins: %d\n", coins);
     printf("change: %d\n", change);
 
-    coins += change / 10;
-    change -= (change % 10);
+    while (change >= 10)
+    {
+        change -= 10;
+        coins++;
+    }
 
     printf("coins: %d\n", coins);
     printf("change: %d\n", change);
 
-    coins += change / 5;
-    change -= (change % 5);
+    while (change >= 5)
+    {
+        change -= 5;
+        coins++;
+    }
 
     printf("coins: %d\n", coins);
     printf("change: %d\n", change);
 
-    coins += change / 1;
-    change -= (change % 1);
+    while (change >= 1)
+    {
+        change -= 1;
+        coins++;
+    }
 
     printf("coins: %d\n", coins);
     printf("change: %d\n", change);
+
 
     printf("%d\n", coins);
 }
