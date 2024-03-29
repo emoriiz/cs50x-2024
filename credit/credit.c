@@ -12,6 +12,15 @@ int main(void)
 
     if(number == 5)
     {
-        
+        printf("MASTERCARD\n");
+    } else if(number == 4)
+    {
+        printf("VISA\n");
+    } else if(number == 3)
+    {
+        printf("AMAX\n");
+    } else
+    {
+        printf("INVALID\n");
     }
 }
