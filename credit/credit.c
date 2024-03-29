@@ -3,7 +3,13 @@
 
 int main(void)
 {
-    long number = get_long("Number: ");
+    int number;
+
+    do
+    {
+        number = get_long("Number: ");
+    }
+    while (number <= 0);
 
     int counter = 0;
 
