@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include <cs50.h>
+#include <stdio.h>
 
 int main(void)
 {
@@ -22,9 +22,13 @@ int main(void)
         number /= 10;
         count++;
 
-        if (count == 2)
+        if (number == 0)
         {
-            firstTwoDigits = digit * 10 + number % 10;
+            firstTwoDigits = digit;
+        }
+        else if (number < 10 && number != 0)
+        {
+            firstTwoDigits = number * 10 + digit;
         }
 
         if (isSecond)
@@ -70,4 +74,3 @@ int main(void)
         printf("INVALID\n");
     }
 }
-
