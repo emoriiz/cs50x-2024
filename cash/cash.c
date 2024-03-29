@@ -18,17 +18,11 @@ int main(void)
         coins++;
     }
 
-    printf("coins: %d\n", coins);
-    printf("change: %d\n", change);
-
     while (change >= 10)
     {
         change -= 10;
         coins++;
     }
-
-    printf("coins: %d\n", coins);
-    printf("change: %d\n", change);
 
     while (change >= 5)
     {
@@ -36,18 +30,11 @@ int main(void)
         coins++;
     }
 
-    printf("coins: %d\n", coins);
-    printf("change: %d\n", change);
-
     while (change >= 1)
     {
         change -= 1;
         coins++;
     }
-
-    printf("coins: %d\n", coins);
-    printf("change: %d\n", change);
-
 
     printf("%d\n", coins);
 }
