@@ -5,9 +5,12 @@ int main(void)
 {
     long number = get_long("Number: ");
 
+    int counter = 0;
+
     while (number >= 10)
     {
         number /= 10;
+        counter++;
     }
 
     if(number == 5)
