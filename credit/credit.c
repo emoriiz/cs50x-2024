@@ -3,7 +3,7 @@
 
 int main(void)
 {
-    int number;
+    long number;
 
     do
     {
