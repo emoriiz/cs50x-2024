@@ -38,5 +38,3 @@ int main(void)
 
     printf("%d\n", coins);
 }
-
-
