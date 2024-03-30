@@ -33,9 +33,27 @@ int check_score(string word)
     int score = 0;
     for (int i = 0; word[i] != '\0'; i++)
     {
-        if(word[i] == 'A' || word[i] == 'E')
+        if(word[i] == 'A' || word[i] == 'E' || word[i] == 'I' || word[i] == 'L' || word[i] == 'N' || word[i] == 'O' || (word[i] >= 'R' && word[i] <= 'U'))
         {
             score += 1;
+        } else if (word[i] == 'D' || word[i] == 'G')
+        {
+            score += 2;
+        } else if (word[i] == 'B' || word[i] == 'C' || word[i] == 'M' || word[i] == 'P')
+        {
+            score += 3;
+        } else if (word[i] == 'F' || word[i] == 'H' || word[i] == 'V' || word[i] == 'W' || word[i] == 'Y')
+        {
+            score += 4;
+        } else if (word[i] == 'K')
+        {
+            score += 5;
+        } else if (word[i] == 'J' || word[i] == 'X')
+        {
+            score += 8;
+        } else if (word[i] == 'Q' || word[i] == 'Z')
+        {
+            score += 10;
         }
     }
     return score;
