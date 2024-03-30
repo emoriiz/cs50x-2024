@@ -11,7 +11,6 @@ int main(int argc, string argv[])
         if (input >=1 && input <= 256)
         {
             input %= 26;
-            printf("Input: %d\n", input);
             string word = get_string("plaintext:  ");
 
             for (int i = 0; word[i] != '\0'; i++)
