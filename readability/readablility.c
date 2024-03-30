@@ -6,6 +6,7 @@
 
 int count_letters(string text);
 int count_words(string text);
+int count_sentences(string text);
 
 int main(void)
 {
@@ -18,6 +19,8 @@ int main(void)
     int words = count_words(text);
 
     printf("letters: %d\n", letters);
+
+    int sentences = count_sentences(text);
 
     // Compute the Coleman-Liau index
 
@@ -39,6 +42,18 @@ int count_letters(string text)
 
 int count_words(string text)
 {
-    // Return the number of words in text
-    return 1;
+    int words = 0;
+    for (int i = 0; text[i] != '\0'; i++)
+    {
+        if((text[i] >= 'A' && text[i] <= 'Z') || (text[i] >= 'a' && text[i] <= 'z'))
+        {
+            words++;
+        }
+    }
+    return letters;
+}
+
+int count_sentences(string text)
+{
+    // Return the number of sentences in text
 }
