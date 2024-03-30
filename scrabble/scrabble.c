@@ -12,6 +12,10 @@ int main(void)
     string player1 = upper_string(get_string("Player1: "));
     string player2 = upper_string(get_string("Player2: "));
 
+    for (int i = 0; word[i] != '\0'; i++)
+    {
+        
+    }
 
 
     //printf("Score1: %d\n", score1);
