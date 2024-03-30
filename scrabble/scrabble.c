@@ -11,7 +11,7 @@ int main(void)
 
     for (int i = 0; player1[i] != '\0'; i++)
     {
-        score1++;
+        
     }
 
     printf("Score1: %d\n", score1);
