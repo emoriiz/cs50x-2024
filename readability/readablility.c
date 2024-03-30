@@ -12,6 +12,9 @@ int main(void)
     string text = get_string("Text: ");
 
     int letters = count_letters(text);
+    float L = letters/100.0;
+    printf("L: %.2f\n", L);
+
     int words = count_words(text);
 
     printf("letters: %d\n", letters);
