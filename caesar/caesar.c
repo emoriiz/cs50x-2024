@@ -12,11 +12,11 @@ int main(int argc, string argv[])
         {
             input %= 26;
             printf("Input: %d\n", input);
-            string word = get_string("plaintext: ");
+            string word = get_string("plaintext:  ");
 
             for (int i = 0; word[i] != '\0'; i++)
             {
-                if ((text[i] >= 'A' && text[i] <= 'Z') || (text[i] >= 'a' && text[i] <= 'z'))
+                if ((word[i] >= 'A' && word[i] <= 'Z') || (word[i] >= 'a' && word[i] <= 'z'))
                 {
                 word[i] += input;
                 }
