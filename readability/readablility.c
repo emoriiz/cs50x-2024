@@ -13,14 +13,17 @@ int main(void)
     string text = get_string("Text: ");
 
     int letters = count_letters(text);
-    float L = letters/100.0;
-    printf("L: %.2f\n", L);
 
     int words = count_words(text);
 
-    printf("Words: %d\n", words);
+
 
     int sentences = count_sentences(text);
+
+
+    printf("Words: %d\n", words);
+    float L = (letters/words)*100;
+    printf("L: %.2f\n", L);
 
     // Compute the Coleman-Liau index
 
@@ -55,6 +58,13 @@ int count_words(string text)
 
 int count_sentences(string text)
 {
-    // Return the number of sentences in text
-    return 1;
+    int sentences = 0;
+    for (int i = 0; text[i] != '\0'; i++)
+    {
+        if(text[i] == '.' || text[i] == '?' || text[i] == '!')
+        {
+            sentences++;
+        }
+    }
+    return sentences;
 }
