@@ -4,11 +4,11 @@
 
 int main(int argc, string argv[])
 {
-    if (argc == 2 && )
-    {
-        int input = atoi(argv[1]);
+    int input = atoi(argv[1]);
 
-        if (input >= 1 && input <= 256)
+    if (argc == 2 && (input > 255))
+    {
+        if (input >= 1 && input <= 255)
         {
             input %= 26;
             string word = get_string("plaintext:  ");
