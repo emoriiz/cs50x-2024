@@ -24,14 +24,12 @@ int main(int argc, string argv[])
                     word[i] = ((word[i] - 'a' + input) % 26) + 'a';
                 }
             }
-        }
             printf("ciphertext: %s\n", word);
             return 0;
-        }
-        else
+        } else
         {
             printf("Usage: %s key\n", argv[0]);
             return 1;
         }
+    }
 }
-
