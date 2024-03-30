@@ -9,5 +9,6 @@ int main(int argc, string argv[])
     } else
     {
         printf("Usage: %s key\n", argv[0]);
+        return 1;
     }
 }
