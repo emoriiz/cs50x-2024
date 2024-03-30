@@ -26,10 +26,11 @@ int main(int argc, string argv[])
             }
             printf("ciphertext: %s\n", word);
             return 0;
-        } else
-        {
-            printf("Usage: %s key\n", argv[0]);
-            return 1;
         }
+    }
+    else
+    {
+        printf("Usage: %s key\n", argv[0]);
+        return 1;
     }
 }
