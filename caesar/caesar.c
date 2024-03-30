@@ -4,26 +4,29 @@
 
 int main(int argc, string argv[])
 {
-    int input = atoi(argv[1]);
-
-    if (argc == 2 || (input >= 1 && input <= 256))
+    if (argc == 2)
     {
-        input %= 26;
-        string word = get_string("plaintext:  ");
+        int input = atoi(argv[1]);
 
-        for (int i = 0; word[i] != '\0'; i++)
+        if (input >= 1 && input <= 256)
         {
-            if (word[i] >= 'A' && word[i] <= 'Z')
+            input %= 26;
+            string word = get_string("plaintext:  ");
+
+            for (int i = 0; word[i] != '\0'; i++)
             {
-                word[i] = ((word[i] - 'A' + input) % 26) + 'A';
+                if (word[i] >= 'A' && word[i] <= 'Z')
+                {
+                    word[i] = ((word[i] - 'A' + input) % 26) + 'A';
+                }
+                else if (word[i] >= 'a' && word[i] <= 'z')
+                {
+                    word[i] = ((word[i] - 'a' + input) % 26) + 'a';
+                }
             }
-            else if (word[i] >= 'a' && word[i] <= 'z')
-            {
-                word[i] = ((word[i] - 'a' + input) % 26) + 'a';
-            }
+            printf("ciphertext: %s\n", word);
+            return 0;
         }
-        printf("ciphertext: %s\n", word);
-        return 0;
     }
     else
     {
