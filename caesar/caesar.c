@@ -15,18 +15,16 @@ int main(int argc, string argv[])
 
             for (int i = 0; word[i] != '\0'; i++)
             {
-                if ((word[i] >= 'A' && word[i] <= 'Z') || (word[i] >= 'a' && word[i] <= 'z'))
+                if (word[i] >= 'A' && word[i] <= 'Z')
                 {
-                    if (word[i] >= 'A' && word[i] <= 'Z')
-                    {
-                        word[i] = ((word[i] - 'A' + input) % 26) + 'A';
-                    }
-                    else if (word[i] >= 'a' && word[i] <= 'z')
-                    {
-                        word[i] = ((word[i] - 'a' + input) % 26) + 'a';
-                    }
+                    word[i] = ((word[i] - 'A' + input) % 26) + 'A';
+                }
+                else if (word[i] >= 'a' && word[i] <= 'z')
+                {
+                    word[i] = ((word[i] - 'a' + input) % 26) + 'a';
                 }
             }
+        }
             printf("ciphertext: %s\n", word);
             return 0;
         }
@@ -35,5 +33,5 @@ int main(int argc, string argv[])
             printf("Usage: %s key\n", argv[0]);
             return 1;
         }
-    }
 }
+
