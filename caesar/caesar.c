@@ -1,9 +1,25 @@
 #include <cs50.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 int main(int argc, string argv[])
 {
+    if (argc != 2)
+    {
+        printf("Usage: %s key\n", argv[0]);
+        return 1;
+    }
+
+    for (int i = 0; argv[1][i] != '\0'; i++)
+    {
+        if (!isdigit(argv[1][i]))
+        {
+            printf("Usage: %s key\n", argv[0]);
+            return 1;
+        }
+    }
+
     int input = atoi(argv[1]);
 
     if (argc == 2 && (input < 255))
@@ -27,10 +43,5 @@ int main(int argc, string argv[])
             printf("ciphertext: %s\n", word);
             return 0;
         }
-    }
-    else
-    {
-        printf("Usage: %s key\n", argv[0]);
-        return 1;
     }
 }
