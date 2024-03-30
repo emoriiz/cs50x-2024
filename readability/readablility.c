@@ -18,20 +18,31 @@ int main(void)
 
     int sentences = count_sentences(text);
 
-    printf("Words: %d\n", words);
-    printf("Letters: %d\n", letters);
-    printf("Sentences: %d\n", sentences);
+    // printf("Words: %d\n", words);
+    // printf("Letters: %d\n", letters);
+    // printf("Sentences: %d\n", sentences);
     float L = ((float) letters / words) * 100.0;
-    printf("L: %.2f\n", L);
+    // printf("L: %.2f\n", L);
 
     float S = ((float) sentences / words) * 100.0;
-    printf("S: %.2f\n", S);
+    // printf("S: %.2f\n", S);
 
-    float index = round(0.0588 * L - 0.296 * S - 15.8);
+    int index = round(0.0588 * L - 0.296 * S - 15.8);
 
-    printf("index: %.2f\n", index);
+    // printf("index: %.2f\n", index);
 
-    // Print the grade level
+    if (index >= 16.0)
+    {
+        printf("Grade 16+\n");
+    }
+    else if (index < 1)
+    {
+        printf("Before Grade 1\n");
+    }
+    else
+    {
+        printf("Grade %d\n", index);
+    }
 }
 
 int count_letters(string text)
