@@ -26,6 +26,7 @@ int count_letters(string text)
     int letters = 0;
     for (int i = 0; text[i] != '\0'; i++)
     {
+        printf("hallo\n");
         if((text[i] <= 'A' && text[i] >= 'Z') || (text[i] <= 'a' && text[i] >= 'z'))
         {
             printf("test\n");
