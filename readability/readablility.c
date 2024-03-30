@@ -25,7 +25,12 @@ int main(void)
     float L = (letters/words)*100;
     printf("L: %.2f\n", L);
 
-    // Compute the Coleman-Liau index
+    float S = (sentences/words)*100;
+    printf("S: %.2f\n", S);
+
+    float index = round(0.0588 * L - 0.296 * S - 15.8);
+
+    printf("index: %.2f\n", index);
 
     // Print the grade level
 }
