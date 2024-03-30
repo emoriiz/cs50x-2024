@@ -1,7 +1,7 @@
 #include <cs50.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <ctype.h>
 
 int main(int argc, string argv[])
 {
@@ -11,6 +11,7 @@ int main(int argc, string argv[])
         return 1;
     }
 
+    // check if the argument ist numeric
     for (int i = 0; argv[1][i] != '\0'; i++)
     {
         if (!isdigit(argv[1][i]))
