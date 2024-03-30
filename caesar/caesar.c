@@ -6,7 +6,7 @@ int main(int argc, string argv[])
 {
     int input = atoi(argv[1]);
 
-    if (argc == 2 && (input >= 1 && input <= 256))
+    if (argc == 2 || (input >= 1 && input <= 256))
     {
         input %= 26;
         string word = get_string("plaintext:  ");
