@@ -13,23 +13,13 @@ int main(void)
     string text = get_string("Text: ");
 
     int letters = count_letters(text);
-
     int words = count_words(text);
-
     int sentences = count_sentences(text);
 
-    // printf("Words: %d\n", words);
-    // printf("Letters: %d\n", letters);
-    // printf("Sentences: %d\n", sentences);
     float L = ((float) letters / words) * 100.0;
-    // printf("L: %.2f\n", L);
-
     float S = ((float) sentences / words) * 100.0;
-    // printf("S: %.2f\n", S);
 
     int index = round(0.0588 * L - 0.296 * S - 15.8);
-
-    // printf("index: %.2f\n", index);
 
     if (index >= 16.0)
     {
