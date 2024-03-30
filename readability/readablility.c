@@ -21,10 +21,10 @@ int main(void)
     printf("Words: %d\n", words);
     printf("Letters: %d\n", letters);
     printf("Sentences: %d\n", sentences);
-    float L = (letters / words) * 100;
+    float L = (letters / words) * 100.0;
     printf("L: %.2f\n", L);
 
-    float S = (sentences / words) * 100;
+    float S = (sentences / words) * 100.0;
     printf("S: %.2f\n", S);
 
     float index = round(0.0588 * L - 0.296 * S - 15.8);
