@@ -4,7 +4,9 @@
 
 int main(int argc, string argv[])
 {
-    if (argc == 2)
+    int input = atoi(argv[1]);
+    
+    if (argc == 2 && (argv[1] >= 1 && argv[1] <= 255))
     {
         int input = atoi(argv[1]);
 
