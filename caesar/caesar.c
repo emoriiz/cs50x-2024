@@ -1,7 +1,7 @@
 #include <cs50.h>
 #include <stdio.h>
 
-int main(int argv[])
+int main(int argc, string argv[])
 {
     if (argv[1] >=1 && argv[1] <= 99)
     {
