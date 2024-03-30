@@ -18,7 +18,7 @@ int main(void)
 
     int words = count_words(text);
 
-    printf("letters: %d\n", letters);
+    printf("Words: %d\n", words);
 
     int sentences = count_sentences(text);
 
@@ -45,15 +45,16 @@ int count_words(string text)
     int words = 0;
     for (int i = 0; text[i] != '\0'; i++)
     {
-        if((text[i] >= 'A' && text[i] <= 'Z') || (text[i] >= 'a' && text[i] <= 'z'))
+        if(text[i] == 32)
         {
             words++;
         }
     }
-    return letters;
+    return words + 1; //+1 for the last word, because there is no space
 }
 
 int count_sentences(string text)
 {
     // Return the number of sentences in text
+    return 1;
 }
