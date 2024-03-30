@@ -12,10 +12,7 @@ int main(void)
     string player1 = upper_string(get_string("Player1: "));
     string player2 = upper_string(get_string("Player2: "));
 
-    for (int i = 0; word[i] != '\0'; i++)
-    {
-        
-    }
+
 
 
     //printf("Score1: %d\n", score1);
@@ -33,3 +30,13 @@ string upper_string(string word)
     return word;
 }
 
+int check_score(string word)
+{
+    for (int i = 0; word[i] != '\0'; i++)
+    {
+        if(word[i] == )
+        {
+            score1 += 1;
+        } else if ()
+    }
+}
