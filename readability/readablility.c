@@ -14,7 +14,7 @@ int main(void)
     int letters = count_letters(text);
     int words = count_words(text);
 
-    printf("letters: %d", letters);
+    printf("letters: %d\n", letters);
 
     // Compute the Coleman-Liau index
 
@@ -28,6 +28,7 @@ int count_letters(string text)
     {
         if((text[i] <= 'A' && text[i] >= 'Z') || (text[i] <= 'a' && text[i] >= 'z'))
         {
+            printf("test\n");
             letters++;
         }
     }
