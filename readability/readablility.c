@@ -1,5 +1,5 @@
-#include <ctype.h>
 #include <cs50.h>
+#include <ctype.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -16,16 +16,13 @@ int main(void)
 
     int words = count_words(text);
 
-
-
     int sentences = count_sentences(text);
 
-
     printf("Words: %d\n", words);
-    float L = (letters/words)*100;
+    float L = (letters / words) * 100;
     printf("L: %.2f\n", L);
 
-    float S = (sentences/words)*100;
+    float S = (sentences / words) * 100;
     printf("S: %.2f\n", S);
 
     float index = round(0.0588 * L - 0.296 * S - 15.8);
@@ -40,7 +37,7 @@ int count_letters(string text)
     int letters = 0;
     for (int i = 0; text[i] != '\0'; i++)
     {
-        if((text[i] >= 'A' && text[i] <= 'Z') || (text[i] >= 'a' && text[i] <= 'z'))
+        if ((text[i] >= 'A' && text[i] <= 'Z') || (text[i] >= 'a' && text[i] <= 'z'))
         {
             letters++;
         }
@@ -53,7 +50,7 @@ int count_words(string text)
     int words = 0;
     for (int i = 0; text[i] != '\0'; i++)
     {
-        if(text[i] == 32)
+        if (text[i] == 32)
         {
             words++;
         }
@@ -66,7 +63,7 @@ int count_sentences(string text)
     int sentences = 0;
     for (int i = 0; text[i] != '\0'; i++)
     {
-        if(text[i] == '.' || text[i] == '?' || text[i] == '!')
+        if (text[i] == '.' || text[i] == '?' || text[i] == '!')
         {
             sentences++;
         }
