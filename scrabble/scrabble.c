@@ -1,4 +1,5 @@
 #include <cs50.h>
+#include <ctype.h>
 #include <stdio.h>
 
 int main(void)
@@ -11,8 +12,10 @@ int main(void)
 
     for (int i = 0; player1[i] != '\0'; i++)
     {
-        
+        printf("%c", toupper(player1[i]));
     }
+    printf("\n");
 
-    printf("Score1: %d\n", score1);
+    //printf("Score1: %d\n", score1);
+    //printf("Player1: %s\n", player1);
 }
