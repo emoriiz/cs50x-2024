@@ -151,8 +151,14 @@ bool vote(int voter, int rank, string name)
 // Tabulate votes for non-eliminated candidates
 void tabulate(void)
 {
-    // TODO
-    return;
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (strcmp(candidates[i].name, name) == 0)
+        {
+            found = true;
+            preferences[voter][rank];
+        }
+    }
 }
 
 // Print the winner of the election, if there is one
