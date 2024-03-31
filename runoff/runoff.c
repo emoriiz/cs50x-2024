@@ -146,10 +146,6 @@ bool vote(int voter, int rank, string name)
     {
         return false;
     }
-
-
-    // TODO
-    return false;
 }
 
 // Tabulate votes for non-eliminated candidates
