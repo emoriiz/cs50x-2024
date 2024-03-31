@@ -71,6 +71,7 @@ bool vote(string name)
         if (strcmp(candidates[i].name, name) == 0)
         {
             found = true;
+            candidates[i].votes++;
         }
     }
 
@@ -96,6 +97,6 @@ void print_winner(void)
 
     for (int i = 0; i < candidate_count; i++)
     {
-        printf("Index %d Votes: %d", i, candidates[i].votes);
+        printf("Index %d Votes: %d\n", i, candidates[i].votes);
     }
 }
