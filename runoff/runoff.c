@@ -154,7 +154,7 @@ void tabulate(void)
 {
     for (int i = 0; i < voter_count; i++)
     {
-        
+        preferences[i][rank] = i;
     }
     if (candidates[i].eliminated == false)
     {
