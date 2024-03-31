@@ -92,16 +92,19 @@ void print_winner(void)
             if (candidates[j].votes < candidates[j+1].votes)
             {
                 // Tausche die Stimmenanzahl der Kandidaten
-                int temp = candidates[j].votes;
+                int temp_votes = candidates[j].votes;
                 candidates[j].votes = candidates[j+1].votes;
-                candidates[j+1].votes = temp;
+                candidates[j+1].votes = temp_votes;
+
+                // Tausche auch die Indizes der Kandidaten
+                char temp_name[100]; // Annahme: Der Name ist ein String mit maximal 100 Zeichen
+                strcpy(temp_name, candidates[j].name);
+                strcpy(candidates[j].name, candidates[j+1].name);
+                strcpy(candidates[j+1].name, temp_name);
             }
         }
     }
 
-    // Der Gewinner ist der Kandidat mit den meisten Stimmen (Index 0 nach der Sortierung)
-    int winner_index = 0;
-
     // Gib den Namen des Gewinnerkandidaten aus
-    printf("Gewinner: %s\n", candidates[winner_index].name);
+    printf("Gewinner: %s\n", candidates[0].name);
 }
