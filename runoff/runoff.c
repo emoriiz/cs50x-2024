@@ -134,7 +134,7 @@ bool vote(int voter, int rank, string name)
         if (strcmp(candidates[i].name, name) == 0)
         {
             found = true;
-            preferences[MAX_VOTERS][MAX_CANDIDATES];
+            preferences[voter][MAX_CANDIDATES];
         }
     }
 
