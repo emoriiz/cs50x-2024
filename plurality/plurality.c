@@ -88,7 +88,6 @@ void print_winner(void)
 {
     int max_votes = 0;
 
-    // Finde die maximale Anzahl von Stimmen
     for (int i = 0; i < candidate_count; i++)
     {
         if (candidates[i].votes > max_votes)
@@ -97,7 +96,6 @@ void print_winner(void)
         }
     }
 
-    // Gib alle Kandidaten mit den meisten Stimmen aus
     for (int i = 0; i < candidate_count; i++)
     {
         if (candidates[i].votes == max_votes)
