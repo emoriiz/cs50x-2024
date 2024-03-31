@@ -65,6 +65,7 @@ int main(int argc, string argv[])
 // Update vote totals given a new vote
 bool vote(string name)
 {
+    candidate_count = argc - 1;
     if (strcmp() == 0)
     {
 
