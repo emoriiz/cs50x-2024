@@ -67,9 +67,9 @@ bool vote(string name, int candidate_count)
 {
     for (int i = 0; i < candidate_count; i++)
     {
-        if (strcmp(, name) == 0)
+        if (strcmp(candidates[i].name, name) == 0)
         {
-
+            printf("ja\n");
         }
     }
 
