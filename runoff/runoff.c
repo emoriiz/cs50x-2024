@@ -152,7 +152,10 @@ bool vote(int voter, int rank, string name)
 // Tabulate votes for non-eliminated candidates
 void tabulate(void)
 {
-    candidates[i].eliminated = false;
+    if (candidates[i].eliminated == false)
+    {
+
+    }
 }
 
 // Print the winner of the election, if there is one
