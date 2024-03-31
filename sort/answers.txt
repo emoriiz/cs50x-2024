@@ -4,7 +4,7 @@ How do you know?: TODO
 
 sort2 uses: merge sort
 
-How do you know?: 
+How do you know?: he was the fastest at random50000.txt
 
 sort3 uses: selection sort
 
