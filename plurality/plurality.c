@@ -99,22 +99,9 @@ void print_winner(void)
         }
     }
 
-    // Finde die maximale Anzahl von Stimmen
-    int max_votes = candidates[0].votes;
+    // Der Gewinner ist der Kandidat mit den meisten Stimmen (Index 0 nach der Sortierung)
+    int winner_index = 0;
 
-    // Gib alle Kandidaten mit den meisten Stimmen aus
-    for (int i = 0; i < candidate_count; i++)
-    {
-        if (candidates[i].votes == max_votes)
-        {
-            printf("Index %d Votes: %d\n", i, candidates[i].votes);
-        }
-        else
-        {
-            // Da die Kandidaten sortiert sind, können wir die Schleife beenden, wenn wir einen Kandidaten finden,
-            // der weniger Stimmen hat als der bisherige Gewinner.
-            break;
-        }
-    }
+    // Gib den Namen des Gewinnerkandidaten aus
+    printf("Gewinner: %s\n", candidates[winner_index].name);
 }
-
