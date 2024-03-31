@@ -8,4 +8,4 @@ How do you know?: at random50000.txt he was the fastest
 
 sort3 uses: selection sort
 
-How do you know?: TODO
+How do you know?: at random50000.txt it was the one between the other two
