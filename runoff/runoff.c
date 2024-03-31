@@ -123,9 +123,31 @@ int main(int argc, string argv[])
     return 0;
 }
 
+// ----------------------------------------------------------------------------------------------
+
 // Record preference if vote is valid
 bool vote(int voter, int rank, string name)
 {
+    bool found = false;
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (strcmp(candidates[i].name, name) == 0)
+        {
+            found = true;
+            candidates[i].votes++;
+        }
+    }
+
+    if (found == true)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+
+
     // TODO
     return false;
 }
