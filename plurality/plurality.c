@@ -74,7 +74,7 @@ bool vote(string name)
         }
     }
 
-    if (found)
+    if (found == true)
     {
         return true;
     } else return false;
