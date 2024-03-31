@@ -91,13 +91,16 @@ void print_winner(void)
 
 
         int memory;
-    for (int i = 0; i < candidate_count; i++)
+    for (int i = 0; i < candidate_count - 1; i++)
     {
-        if (candidates[i].votes > candidates[i+1].votes)
+        for (int j = 0; j < candidate_count - 2; j++)
         {
-            memory = candidates[i].votes;
-            candidates[i].votes = candidates[i+1].votes;
-            candidates[i+1].votes = memory;
+            if (candidates[j].votes > candidates[j+1].votes)
+            {
+            memory = candidates[j].votes;
+            candidates[j].votes = candidates[j+1].votes;
+            candidates[j+1].votes = memory;
+            }
         }
     }
 
