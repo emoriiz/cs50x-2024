@@ -70,6 +70,8 @@ bool vote(string name)
     {
         if (strcmp(candidates[i].name, name) == 0)
         {
+        printf("test\n");
+
             found = true;
             printf("found: %d\n", found);
         }
