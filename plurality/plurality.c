@@ -84,28 +84,37 @@ bool vote(string name)
 // Print the winner (or winners) of the election
 void print_winner(void)
 {
-    for (int i = 0; i < candidate_count; i++)
-    {
-        printf("Index %d Votes: %d\n", i, candidates[i].votes);
-    }
-
-
-        int memory;
+    // Sortiere Kandidaten nach Anzahl der Stimmen in absteigender Reihenfolge
     for (int i = 0; i < candidate_count - 1; i++)
     {
-        for (int j = 0; j < candidate_count - 2; j++)
+        for (int j = 0; j < candidate_count - i - 1; j++)
         {
-            if (candidates[j].votes > candidates[j+1].votes)
+            if (candidates[j].votes < candidates[j+1].votes)
             {
-            memory = candidates[j].votes;
-            candidates[j].votes = candidates[j+1].votes;
-            candidates[j+1].votes = memory;
+                // Tausche die Stimmenanzahl der Kandidaten
+                int temp = candidates[j].votes;
+                candidates[j].votes = candidates[j+1].votes;
+                candidates[j+1].votes = temp;
             }
         }
     }
 
+    // Finde die maximale Anzahl von Stimmen
+    int max_votes = candidates[0].votes;
+
+    // Gib alle Kandidaten mit den meisten Stimmen aus
     for (int i = 0; i < candidate_count; i++)
     {
-        printf("Index %d Votes: %d\n", i, candidates[i].votes);
+        if (candidates[i].votes == max_votes)
+        {
+            printf("Index %d Votes: %d\n", i, candidates[i].votes);
+        }
+        else
+        {
+            // Da die Kandidaten sortiert sind, können wir die Schleife beenden, wenn wir einen Kandidaten finden,
+            // der weniger Stimmen hat als der bisherige Gewinner.
+            break;
+        }
     }
 }
+
