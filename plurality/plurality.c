@@ -65,15 +65,16 @@ int main(int argc, string argv[])
 // Update vote totals given a new vote
 bool vote(string name)
 {
-    bool found = false;
+   bool found = false;
     for (int i = 0; i < candidate_count; i++)
     {
         if (strcmp(candidates[i].name, name) == 0)
         {
             found = true;
+            printf("found: %d\n", found);
         }
     }
-
+    printf("found: %d\n", found);
     if (found == true)
     {
         return true;
