@@ -52,7 +52,7 @@ int main(int argc, string argv[])
         string name = get_string("Vote: ");
 
         // Check for invalid vote
-        if (!vote(name))
+        if (!vote(name, candidate_count))
         {
             printf("Invalid vote.\n");
         }
@@ -63,13 +63,16 @@ int main(int argc, string argv[])
 }
 
 // Update vote totals given a new vote
-bool vote(string name)
+bool vote(string name, int candidate_count)
 {
-    candidate_count = argc - 1;
-    if (strcmp() == 0)
+    for (int i = 0; i < candidate_count; i++)
     {
+        if (strcmp(, name) == 0)
+        {
 
+        }
     }
+
     return false;
 }
 
