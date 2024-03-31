@@ -65,7 +65,7 @@ int main(int argc, string argv[])
 // Update vote totals given a new vote
 bool vote(string name)
 {
-   bool found = false;
+    bool found = false;
     for (int i = 0; i < candidate_count; i++)
     {
         if (strcmp(candidates[i].name, name) == 0)
@@ -78,33 +78,31 @@ bool vote(string name)
     if (found == true)
     {
         return true;
-    } else return false;
+    }
+    else
+        return false;
 }
 
 // Print the winner (or winners) of the election
 void print_winner(void)
 {
-    // Sortiere Kandidaten nach Anzahl der Stimmen in absteigender Reihenfolge
-    for (int i = 0; i < candidate_count - 1; i++)
-    {
-        for (int j = 0; j < candidate_count - i - 1; j++)
-        {
-            if (candidates[j].votes < candidates[j+1].votes)
-            {
-                // Tausche die Stimmenanzahl der Kandidaten
-                int temp_votes = candidates[j].votes;
-                candidates[j].votes = candidates[j+1].votes;
-                candidates[j+1].votes = temp_votes;
+    int max_votes = 0;
 
-                // Tausche auch die Indizes der Kandidaten
-                char temp_name[100]; // Annahme: Der Name ist ein String mit maximal 100 Zeichen
-                strcpy(temp_name, candidates[j].name);
-                strcpy(candidates[j].name, candidates[j+1].name);
-                strcpy(candidates[j+1].name, temp_name);
-            }
+    // Finde die maximale Anzahl von Stimmen
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (candidates[i].votes > max_votes)
+        {
+            max_votes = candidates[i].votes;
         }
     }
 
-    // Gib den Namen des Gewinnerkandidaten aus
-    printf("Gewinner: %s\n", candidates[0].name);
+    // Gib alle Kandidaten mit den meisten Stimmen aus
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (candidates[i].votes == max_votes)
+        {
+            printf("%s\n", candidates[i].name);
+        }
+    }
 }
