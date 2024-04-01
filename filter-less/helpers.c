@@ -1,7 +1,7 @@
 #include "helpers.h"
 #include <math.h>
 
-// Convert image to grayscale
+// Convert image to grayscale -> its gray if all three colours are
 void grayscale(int height, int width, RGBTRIPLE image[height][width])
 {
     // Loop over all pixels
@@ -9,7 +9,7 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
     {
         for (int j = 0; j < width; j++)
         {
-
+            // calculate avarage of the
             int avarage = round((image[i][j].rgbtRed + image[i][j].rgbtGreen + image[i][j].rgbtBlue) / 3.0);
 
             image[i][j].rgbtRed = avarage;
