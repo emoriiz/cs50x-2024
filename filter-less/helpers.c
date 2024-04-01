@@ -10,13 +10,13 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
         for (int j = 0; j < width; j++)
         {
 
-            image[row][column]
-            // Take average of red, green, and blue
+            int avarage = round(image[i][j].rgbtRed + image[i][j].rgbtGreen + image[i][j].rgbtBlue);
 
-            // Update pixel values
+            image[i][j].rgbtRed = avarage;
+            image[i][j].rgbtGreen = avarage;
+            image[i][j].rgbtBlue = avarage;
         }
     }
-    return;
 }
 
 // Convert image to sepia
