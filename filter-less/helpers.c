@@ -77,14 +77,25 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
 // Blur image
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
-        // Loop over all pixels
+    // Loop over all pixels
     for (int i = 0; i < height; i++)
     {
         for (int j = 0; j < width; j++)
         {
             if (i > 0 && i < (height - 1) && j > 0 && j < (width - 1))
             {
-                int blurRed = round(image[i][j].rgbtRed + image[i][j].rgbtRed + image[i][j].rgbtRed + image[i][j].rgbtRed + image[i][j].rgbtRed + image[i][j].rgbtRed + image[i][j].rgbtRed + image[i][j].rgbtRed);
+                int blurRed =
+                    round(image[i-1][j-1].rgbtRed + image[i-1][j].rgbtRed + image[i-1][j+1].rgbtRed +
+                          image[i][j-1].rgbtRed + image[i][j+1].rgbtRed + image[i+1][j-1].rgbtRed +
+                          image[i+1][j].rgbtRed + image[i+1][j+1].rgbtRed);
+                int blurGreen =
+                    round(image[i-1][j-1].rgbtGreen + image[i-1][j].rgbtGreen + image[i-1][j+1].rgbtGreen +
+                          image[i][j-1].rgbtGreen + image[i][j+1].rgbtGreen + image[i+1][j-1].rgbtGreen +
+                          image[i+1][j].rgbtGreen + image[i+1][j+1].rgbtGreen);
+                int blurBlue =
+                    round(image[i-1][j-1].rgbtBlue + image[i-1][j].rgbtBlue + image[i-1][j+1].rgbtBlue +
+                          image[i][j-1].rgbtBlue + image[i][j+1].rgbtBlue + image[i+1][j-1].rgbtBlue +
+                          image[i+1][j].rgbtBlue + image[i+1][j+1].rgbtBlue);
 
                 image[i][j].rgbtRed = blurRed;
                 image[i][j].rgbtGreen = blurGreen;
