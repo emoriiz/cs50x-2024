@@ -164,6 +164,7 @@ bool print_winner(void)
     {
         if (candidates[i].votes >= votes_needed)
         {
+            printf("%s\n", candidates[i].name);
             return true;
         }
     }
