@@ -1,7 +1,7 @@
 #include "helpers.h"
 #include <math.h>
 
-// Convert image to grayscale -> its gray if all three colours are
+// Convert image to grayscale -> its gray if all three colors are the same value
 void grayscale(int height, int width, RGBTRIPLE image[height][width])
 {
     // Loop over all pixels
@@ -9,8 +9,9 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
     {
         for (int j = 0; j < width; j++)
         {
-            // calculate avarage of the
-            int avarage = round((image[i][j].rgbtRed + image[i][j].rgbtGreen + image[i][j].rgbtBlue) / 3.0);
+            // calculate avarage of the values for the darker and lighter gray
+            int avarage =
+                round((image[i][j].rgbtRed + image[i][j].rgbtGreen + image[i][j].rgbtBlue) / 3.0);
 
             image[i][j].rgbtRed = avarage;
             image[i][j].rgbtGreen = avarage;
@@ -19,7 +20,7 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
     }
 }
 
-// Convert image to sepia
+// Convert image to sepia -> there is a formula to calculate the colors
 void sepia(int height, int width, RGBTRIPLE image[height][width])
 {
     // Loop over all pixels
@@ -27,10 +28,15 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
     {
         for (int j = 0; j < width; j++)
         {
-            int sepiaRed = round(.393 * image[i][j].rgbtRed + .769 * image[i][j].rgbtGreen + .189 * image[i][j].rgbtBlue);
-            int sepiaGreen = round(.349 * image[i][j].rgbtRed + .686 * image[i][j].rgbtGreen + .168 * image[i][j].rgbtBlue);
-            int sepiaBlue = round(.272 * image[i][j].rgbtRed + .534 * image[i][j].rgbtGreen + .131 * image[i][j].rgbtBlue);
+            // calculate the colors
+            int sepiaRed = round(.393 * image[i][j].rgbtRed + .769 * image[i][j].rgbtGreen +
+                                 .189 * image[i][j].rgbtBlue);
+            int sepiaGreen = round(.349 * image[i][j].rgbtRed + .686 * image[i][j].rgbtGreen +
+                                   .168 * image[i][j].rgbtBlue);
+            int sepiaBlue = round(.272 * image[i][j].rgbtRed + .534 * image[i][j].rgbtGreen +
+                                  .131 * image[i][j].rgbtBlue);
 
+            // if the value is over 255, set it to 255
             if (sepiaRed > 255)
             {
                 sepiaRed = 255;
