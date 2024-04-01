@@ -63,12 +63,13 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
     // Loop over all pixels
     for (int i = 0; i < height; i++)
     {
-        // divided with 2 because in
+        /* divided by 2 because the right half is already swapped, otherwise it would be swapped
+         * back again */
         for (int j = 0; j < width / 2; j++)
         {
             RGBTRIPLE temp = image[i][j];
             image[i][j] = image[i][width - j];
-            image[i][width - j]= temp;
+            image[i][width - j] = temp;
         }
     }
 }
