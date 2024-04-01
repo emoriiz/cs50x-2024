@@ -85,17 +85,17 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
             if (i > 0 && i < (height - 1) && j > 0 && j < (width - 1))
             {
                 int blurRed =
-                    round(image[i-1][j-1].rgbtRed + image[i-1][j].rgbtRed + image[i-1][j+1].rgbtRed +
+                    round((image[i-1][j-1].rgbtRed + image[i-1][j].rgbtRed + image[i-1][j+1].rgbtRed +
                           image[i][j-1].rgbtRed + image[i][j+1].rgbtRed + image[i+1][j-1].rgbtRed +
-                          image[i+1][j].rgbtRed + image[i+1][j+1].rgbtRed);
+                          image[i+1][j].rgbtRed + image[i+1][j+1].rgbtRed) / 8.0);
                 int blurGreen =
-                    round(image[i-1][j-1].rgbtGreen + image[i-1][j].rgbtGreen + image[i-1][j+1].rgbtGreen +
+                    round((image[i-1][j-1].rgbtGreen + image[i-1][j].rgbtGreen + image[i-1][j+1].rgbtGreen +
                           image[i][j-1].rgbtGreen + image[i][j+1].rgbtGreen + image[i+1][j-1].rgbtGreen +
-                          image[i+1][j].rgbtGreen + image[i+1][j+1].rgbtGreen);
+                          image[i+1][j].rgbtGreen + image[i+1][j+1].rgbtGreen) / 8.0);
                 int blurBlue =
-                    round(image[i-1][j-1].rgbtBlue + image[i-1][j].rgbtBlue + image[i-1][j+1].rgbtBlue +
+                    round((image[i-1][j-1].rgbtBlue + image[i-1][j].rgbtBlue + image[i-1][j+1].rgbtBlue +
                           image[i][j-1].rgbtBlue + image[i][j+1].rgbtBlue + image[i+1][j-1].rgbtBlue +
-                          image[i+1][j].rgbtBlue + image[i+1][j+1].rgbtBlue);
+                          image[i+1][j].rgbtBlue + image[i+1][j+1].rgbtBlue) / 8.0);
 
                 image[i][j].rgbtRed = blurRed;
                 image[i][j].rgbtGreen = blurGreen;
