@@ -147,17 +147,11 @@ void tabulate(void)
     {
         for (int j = 0; j < candidate_count; j++)
         {
-            if (candidates[preferences[i][rank]].eliminated == false)
-    {
-
-    }
+            if (candidates[preferences[i][j]].eliminated == false)
+            {
+                candidates[preferences[i][j]].votes++;
+            }
         }
-        preferences[i][rank] = i;
-    }
-    if (candidates[i].eliminated == false)
-    {
-
-    }
 }
 
 // Print the winner of the election, if there is one
