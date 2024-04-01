@@ -7,8 +7,6 @@
 // Number of bytes in .wav header
 const int HEADER_SIZE = 44;
 
-typedef uint8_t BYTE;
-
 int main(int argc, char *argv[])
 {
     // Check command-line arguments
@@ -36,9 +34,15 @@ int main(int argc, char *argv[])
     float factor = atof(argv[3]);
 
     // TODO: Copy header from input file to output file
-    BYTE b;
 
-    
+    uint8_t header[HEADER_SIZE];
+
+    while (fread(header, HEADER_SIZE, 1, input) != 0)
+    {
+        fwrite(header, HEADER_SIZE, 1, output);
+    }
+
+
 
 
 
