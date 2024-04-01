@@ -129,24 +129,15 @@ int main(int argc, string argv[])
 // Record preference if vote is valid
 bool vote(int voter, int rank, string name)
 {
-    bool found = false;
     for (int i = 0; i < candidate_count; i++)
     {
         if (strcmp(candidates[i].name, name) == 0)
         {
-            found = true;
             preferences[voter][rank] = i;
+            return true;
         }
     }
-
-    if (found == true)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
+    return false;
 }
 
 // Tabulate votes for non-eliminated candidates
@@ -154,7 +145,7 @@ void tabulate(void)
 {
     for (int i = 0; i < voter_count; i++)
     {
-        
+
         preferences[i][rank] = i;
     }
     if (candidates[i].eliminated == false)
