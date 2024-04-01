@@ -150,9 +150,10 @@ void tabulate(void)
             if (candidates[preferences[i][j]].eliminated == false)
             {
                 candidates[preferences[i][j]].votes++;
-                break
+                break;
             }
         }
+    }
 }
 
 // Print the winner of the election, if there is one
