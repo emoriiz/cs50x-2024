@@ -60,7 +60,7 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
 // Reflect image horizontally
 void reflect(int height, int width, RGBTRIPLE image[height][width])
 {
-    // Loop over all pixels
+    // Loop over the left halfe of the image
     for (int i = 0; i < height; i++)
     {
         /* divided by 2 because the right half is already swapped, otherwise it would be swapped
@@ -77,5 +77,16 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
 // Blur image
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
-    return;
+        // Loop over all pixels
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < width; j++)
+        {
+
+
+            image[i][j].rgbtRed = blurRed;
+            image[i][j].rgbtGreen = blurGreen;
+            image[i][j].rgbtBlue = blurBlue;
+        }
+    }
 }
