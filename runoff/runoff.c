@@ -191,16 +191,12 @@ bool is_tie(int min)
 {
     for (int i = 0; i < candidate_count; i++)
     {
-        for (int j = 0; j < candidate_count; j++)
+        if (candidates[i].eliminated == false && (candidates[i].votes != min))
         {
-            if (candidates[i].eliminated == false && (candidates[i].votes == candidates[j].votes))
-            {
-                return true;
-            }
+            return false;
         }
     }
-
-    return false;
+    return true;
 }
 
 // Eliminate the candidate (or candidates) in last place
