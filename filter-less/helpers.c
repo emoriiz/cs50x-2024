@@ -74,7 +74,7 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
     }
 }
 
-// Blur image
+// Blur image -> 
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
     // Loop over all pixels
@@ -102,7 +102,7 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                 image[i][j].rgbtBlue = blurBlue;
             } else if ()
             {
-                
+
             }
         }
     }
