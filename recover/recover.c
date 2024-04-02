@@ -31,7 +31,7 @@ int main(int argc, char *argv[])
         {
             if (counter == 0)
             {
-                sprintf(filename, "%d.jpg", counter);
+                sprintf(filename, "%03d.jpg", counter);
                 recovered = fopen(filename, "w");
                 fwrite(buffer, 1, 512, recovered);
                 counter++;
@@ -39,7 +39,7 @@ int main(int argc, char *argv[])
             else if (counter > 0)
             {
                 fclose(recovered);
-                sprintf(filename, "%d.jpg", counter);
+                sprintf(filename, "%03d.jpg", counter);
                 recovered = fopen(filename, "w");
                 fwrite(buffer, 1, 512, recovered);
                 counter++;
