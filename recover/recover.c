@@ -18,6 +18,8 @@ int main(int argc, char *argv[])
 
     int counter = 0;
 
+    char *filename = malloc(8 * sizeof(char));
+
     // Create a buffer for a block of data
     uint8_t buffer[512];
 
@@ -26,8 +28,25 @@ int main(int argc, char *argv[])
     {
         if (buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff)
         {
+            if (counter == 0)
+            {
+                sprintf(filename, "%d.jpg", counter);
+                recovered = fopen(filename, "w");
+                fwrite(buffer, 1, 512, recovered);
+                counter++;
+            }
 
+            if (counter > 0)
+            {
+                fclose(recovered);
+                sprintf(filename, "%d.jpg", counter);
+                recovered = fopen(filename, "w");
+                fwrite(buffer, 1, 512, recovered);
+                counter++;
+            }
         }
     }
+    free(filename);
     fclose(card);
+    fclose(recovered);
 }
