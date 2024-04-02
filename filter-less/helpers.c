@@ -82,7 +82,7 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
     {
         for (int j = 0; j < width; j++)
         {
-            if (i > 0 && i < (height - 1) && j > 0 && j < (width - 1))
+            if (i > 0 && i < height && j > 0 && j < width)
             {
                 int blurRed =
                     round((image[i-1][j-1].rgbtRed + image[i-1][j].rgbtRed + image[i-1][j+1].rgbtRed +
@@ -100,7 +100,7 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                 image[i][j].rgbtRed = blurRed;
                 image[i][j].rgbtGreen = blurGreen;
                 image[i][j].rgbtBlue = blurBlue;
-            } else if ()
+            } else if (j == 0 && i > 0 && i < width)
             {
 
             }
