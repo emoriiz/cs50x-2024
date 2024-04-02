@@ -74,7 +74,7 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
     }
 }
 
-// Blur image -> 
+// Blur image -> calculate the average for each of the three colors of the 8 surrounding pixels
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
     // Loop over all pixels
