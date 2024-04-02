@@ -78,7 +78,7 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
     RGBTRIPLE temp[height][width];
-		// kopie the image to temp
+    // kopie the image to temp
     for (int i = 0; i < height; i++)
     {
         for (int j = 0; j < width; j++)
@@ -118,7 +118,6 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                     counter++;
                 }
             }
-
             // Add the blur effect to the original image
             image[i][j].rgbtRed = round(blurRed / counter);
             image[i][j].rgbtGreen = round(blurGreen / counter);
