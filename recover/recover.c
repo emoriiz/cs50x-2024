@@ -21,7 +21,8 @@ int main(int argc, char *argv[])
 
     char *filename = malloc(8 * sizeof(char));
 
-    // Create a buffer for a block of data -> the camera writes the data in blocks of 512 byte on the memory card
+    /* Create a buffer for a block of data -> the camera writes the data in blocks of 512 byte
+     * on the memory card */
     uint8_t buffer[512];
 
     // While there's still data left to read from the memory card
@@ -37,6 +38,7 @@ int main(int argc, char *argv[])
                 fwrite(buffer, 1, 512, recovered);
                 counter++;
             }
+            // if the next image starts, close the file from the previous image and open a new one
             else if (counter > 0)
             {
                 fclose(recovered);
@@ -46,6 +48,7 @@ int main(int argc, char *argv[])
                 counter++;
             }
         }
+        // if the image is not completed, write the next block of date in the file
         else if (counter > 0)
         {
             fwrite(buffer, 1, 512, recovered);
