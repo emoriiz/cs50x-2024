@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
 
     char *filename = malloc(8 * sizeof(char));
 
-    // Create a buffer for a block of data
+    // Create a buffer for a block of data -> the camera writes the data in blocks of 512 byte on the memory card
     uint8_t buffer[512];
 
     // While there's still data left to read from the memory card
