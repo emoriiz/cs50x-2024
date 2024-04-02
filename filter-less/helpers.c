@@ -77,33 +77,52 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
 // Blur image -> calculate the average for each of the three colors of the 8 surrounding pixels
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
-    // Loop over all pixels
+    RGBTRIPLE temp[height][width];
+		// kopie the image to temp
+    for (int i = 0; i < i; i++)
+    {
+        for (int j = 0; j < width; j++)
+        {
+            temp[i][j] = image[i][j];
+        }
+    }
+
     for (int i = 0; i < height; i++)
     {
         for (int j = 0; j < width; j++)
         {
-            if (i > 0 && i < height && j > 0 && j < width)
-            {
-                int blurRed =
-                    round((image[i-1][j-1].rgbtRed + image[i-1][j].rgbtRed + image[i-1][j+1].rgbtRed +
-                          image[i][j-1].rgbtRed + image[i][j+1].rgbtRed + image[i+1][j-1].rgbtRed +
-                          image[i+1][j].rgbtRed + image[i+1][j+1].rgbtRed) / 8.0);
-                int blurGreen =
-                    round((image[i-1][j-1].rgbtGreen + image[i-1][j].rgbtGreen + image[i-1][j+1].rgbtGreen +
-                          image[i][j-1].rgbtGreen + image[i][j+1].rgbtGreen + image[i+1][j-1].rgbtGreen +
-                          image[i+1][j].rgbtGreen + image[i+1][j+1].rgbtGreen) / 8.0);
-                int blurBlue =
-                    round((image[i-1][j-1].rgbtBlue + image[i-1][j].rgbtBlue + image[i-1][j+1].rgbtBlue +
-                          image[i][j-1].rgbtBlue + image[i][j+1].rgbtBlue + image[i+1][j-1].rgbtBlue +
-                          image[i+1][j].rgbtBlue + image[i+1][j+1].rgbtBlue) / 8.0);
+            int blurRed = 0;
+            int blurGreen = 0;
+            int blurBlue = 0;
 
-                image[i][j].rgbtRed = blurRed;
-                image[i][j].rgbtGreen = blurGreen;
-                image[i][j].rgbtBlue = blurBlue;
-            } else if (j == 0 && i > 0 && i < width)
-            {
+            float counter = 0;
 
+            // Loop through the surrounding pixels for each pixel (3x3 grid)
+            for (int k = -1; k < 2; k++)
+            {
+                for (int l = -1; l < 2; l++)
+                {
+                    // Check for the pixel to be in the grid and skip if it isn't
+                    if (i + k < 0 || i + k >= height)
+                    {
+                        continue;
+                    }
+                    if (j + l < 0 || j + l >= width)
+                    {
+                        continue;
+                    }
+                    blurRed += temp[i + k][j + l].rgbtRed;
+                    blurGreen += temp[i + k][j + l].rgbtGreen;
+                    blurBlue += temp[i + k][j + l].rgbtBlue;
+
+                    counter++;
+                }
             }
+
+            // Add the blur effect to the original image
+            image[i][j].rgbtRed = round(blurRed / counter);
+            image[i][j].rgbtGreen = round(blurGreen / counter);
+            image[i][j].rgbtBlue = round(blurBlue / counter);
         }
     }
 }
