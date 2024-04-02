@@ -100,6 +100,9 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                 image[i][j].rgbtRed = blurRed;
                 image[i][j].rgbtGreen = blurGreen;
                 image[i][j].rgbtBlue = blurBlue;
+            } else if ()
+            {
+                
             }
         }
     }
