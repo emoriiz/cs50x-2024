@@ -24,7 +24,7 @@ int main(int argc, char *argv[])
     // While there's still data left to read from the memory card
     while (fread(buffer, 1, 512, card) == 512)
     {
-        if (buffer[0] == 0xFF && buffer[0] == 0xd8 && buffer[0] == 0xFF && buffer[0] == 0xFF)
+        if (buffer[0] == 0xff && buffer[0] == 0xd8 && buffer[0] == 0xff && buffer[0] == 0xFF)
         {
 
         }
