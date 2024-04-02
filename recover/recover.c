@@ -14,6 +14,7 @@ int main(int argc, char *argv[])
     // Open the memory card
     FILE *card = fopen(argv[1], "r");
 
+    // File for the output image
     FILE *recovered = NULL;
 
     int counter = 0;
@@ -35,8 +36,7 @@ int main(int argc, char *argv[])
                 fwrite(buffer, 1, 512, recovered);
                 counter++;
             }
-
-            if (counter > 0)
+            else if (counter > 0)
             {
                 fclose(recovered);
                 sprintf(filename, "%d.jpg", counter);
@@ -44,7 +44,8 @@ int main(int argc, char *argv[])
                 fwrite(buffer, 1, 512, recovered);
                 counter++;
             }
-        } else
+        }
+        else if (counter > 0)
         {
             fwrite(buffer, 1, 512, recovered);
         }
