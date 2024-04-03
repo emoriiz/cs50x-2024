@@ -58,6 +58,8 @@ person *create_family(int generations)
     else
     {
         // TODO: Set parent pointers to NULL
+        parent0 = NULL;
+        parent1 = NULL;
 
         // TODO: Randomly assign alleles
     }
