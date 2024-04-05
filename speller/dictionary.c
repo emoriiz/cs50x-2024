@@ -27,10 +27,23 @@ node *table[N];
 // Returns true if word is in dictionary, else false
 bool check(const char *word)
 {
+    // hash word to get the index
     int index = hash(word);
 
-    
+    // set a cursor to this index in the hash tabel to search in the lined list
+    node *cursor = table[index];
 
+    // search through the linked list, if word not found set couser to the next element, if found return true
+    while (cursor != NULL)
+    {
+        if (strcasecmp(cursor->word, word) != 0)
+        {
+            cursor = cursor->next;
+        } else
+        {
+            return true;
+        }
+    }
     return false;
 }
 
@@ -81,7 +94,7 @@ bool load(const char *dictionary)
 // Returns number of words in dictionary if loaded, else 0 if not yet loaded
 unsigned int size(void)
 {
-    return conter;
+    return counter;
 }
 
 // Unloads dictionary from memory, returning true if successful, else false
