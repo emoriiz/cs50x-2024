@@ -1,3 +1,7 @@
+
+
+
+
 // Implements a dictionary's functionality
 
 #include <ctype.h>
@@ -6,6 +10,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+
+
 
 #include "dictionary.h"
 
@@ -19,8 +25,11 @@ typedef struct node
 // counter for the number of words in the dictionary
 int counter = 0;
 
-// TODO: Choose number of buckets in hash table
+// Choose number of buckets in hash table
 const unsigned int N = 1000;
+
+
+
 
 // Hash table
 node *table[N];
@@ -38,6 +47,7 @@ bool check(const char *word)
     * return true */
     while (cursor != NULL)
     {
+
         if (strcasecmp(cursor->word, word) != 0)
         {
             cursor = cursor->next;
@@ -47,12 +57,14 @@ bool check(const char *word)
             return true;
         }
     }
+
     return false;
 }
 
 // Hashes word to a number
 unsigned int hash(const char *word)
 {
+
     int points = 0;
 
     for (int i = 0, len = strlen(word); i < len; i++)
@@ -68,6 +80,7 @@ bool load(const char *dictionary)
 {
     // Open the dictionary file
     FILE *source = fopen(dictionary, "r");
+
     if (source == NULL)
     {
         return false;
@@ -76,24 +89,31 @@ bool load(const char *dictionary)
     // declar word variable
     char scannedWord[LENGTH + 1];
     // Read each word in the file
+
     while (fscanf(source, "%s", scannedWord) != EOF)
     {
+
         node *n = malloc(sizeof(node));
+
         if (n == NULL)
         {
             return false;
         }
+
+
         strcpy(n->word, scannedWord);
         n->next = NULL;
 
         // Add each word to the hash table
         int index = hash(scannedWord);
+
+
+		n->next = table[index];
         table[index] = n;
         counter++;
     }
     // Close the dictionary file
     fclose(source);
-
     return true;
 }
 
@@ -106,11 +126,14 @@ unsigned int size(void)
 // Unloads dictionary from memory, returning true if successful, else false
 bool unload(void)
 {
+
     node *cursor = NULL;
+
 
     for (int i = 0; i < N; i++)
     {
         cursor = table[i];
+
 
         while (cursor != NULL)
         {
@@ -122,3 +145,6 @@ bool unload(void)
     }
     return false;
 }
+
+
+ 
