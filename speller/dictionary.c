@@ -49,6 +49,8 @@ bool load(const char *dictionary)
     while (fscanf(source, "%s", word) != EOF)
     {
         printf("%s\n", word);
+        node *n = malloc(sizeof(note));
+        strcpy(n->word, "Hello");
     }
 
         // Add each word to the hash table
