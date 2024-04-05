@@ -43,6 +43,9 @@ bool load(const char *dictionary)
         return false;
     }
 
+    // create linked list
+    node *list = NULL;
+
     // declar word variable
     char scannedWord[LENGTH + 1];
     // Read each word in the file
