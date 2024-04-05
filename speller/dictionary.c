@@ -61,6 +61,7 @@ bool load(const char *dictionary)
         n -> next = NULL;
 
         // Add each word to the hash table
+        int index = hash(word);
         list = n;
 
         free(n);
