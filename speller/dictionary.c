@@ -20,7 +20,7 @@ typedef struct node
 int counter = 0;
 
 // TODO: Choose number of buckets in hash table
-const unsigned int N = 26;
+const unsigned int N = 1000;
 
 // Hash table
 node *table[N];
@@ -53,7 +53,14 @@ bool check(const char *word)
 // Hashes word to a number
 unsigned int hash(const char *word)
 {
-    return toupper(word[0]) - 'A';
+    int points = 0;
+
+    for (int i = 0, len = strlen(word); i < len; i++)
+    {
+        points += toupper(word[i]) - 'A';
+    }
+
+    return points % N;
 }
 
 // Loads dictionary into memory, returning true if successful, else false
