@@ -34,8 +34,8 @@ bool check(const char *word)
     // set a cursor to this index in the hash tabel to search in the lined list
     node *cursor = table[index];
 
-    // search through the linked list, if word not found set couser to the next element, if found
-    // return true
+    /* search through the linked list, if word not found set couser to the next element, if found
+    * return true */
     while (cursor != NULL)
     {
         if (strcasecmp(cursor->word, word) != 0)
