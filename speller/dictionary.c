@@ -1,7 +1,5 @@
 
 
-
-
 // Implements a dictionary's functionality
 
 #include <ctype.h>
@@ -10,8 +8,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
-
-
 
 #include "dictionary.h"
 
@@ -28,9 +24,6 @@ int counter = 0;
 // Choose number of buckets in hash table
 const unsigned int N = 1000;
 
-
-
-
 // Hash table
 node *table[N];
 
@@ -44,7 +37,7 @@ bool check(const char *word)
     node *cursor = table[index];
 
     /* search through the linked list, if word not found set couser to the next element, if found
-    * return true */
+     * return true */
     while (cursor != NULL)
     {
 
@@ -100,15 +93,13 @@ bool load(const char *dictionary)
             return false;
         }
 
-
         strcpy(n->word, scannedWord);
         n->next = NULL;
 
         // Add each word to the hash table
         int index = hash(scannedWord);
 
-
-		n->next = table[index];
+        n->next = table[index];
         table[index] = n;
         counter++;
     }
@@ -129,11 +120,9 @@ bool unload(void)
 
     node *cursor = NULL;
 
-
     for (int i = 0; i < N; i++)
     {
         cursor = table[i];
-
 
         while (cursor != NULL)
         {
@@ -145,5 +134,3 @@ bool unload(void)
     }
     return true;
 }
-
-
