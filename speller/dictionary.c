@@ -1,11 +1,11 @@
 // Implements a dictionary's functionality
 
-#include <ctype.h>
-#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <ctype.h>
+#include <stdbool.h>
 
 #include "dictionary.h"
 
@@ -14,13 +14,14 @@ typedef struct node
 {
     char word[LENGTH + 1];
     struct node *next;
-} node;
+}
+node;
 
-// counter for the number of words in the dictionary
-int counter = 0;
-
-// TODO: Choose number of buckets in hash table
+// Choose number of buckets in hash table
 const unsigned int N = 1000;
+
+// Counter for the number of words in the dictionary
+int counter = 0;
 
 // Hash table
 node *table[N];
@@ -28,16 +29,16 @@ node *table[N];
 // Returns true if word is in dictionary, else false
 bool check(const char *word)
 {
-    // hash word to get the index
+    // Hash the word to obtain a hash value
     int index = hash(word);
 
-    // set a cursor to this index in the hash tabel to search in the lined list
+    // Cursor to move through the linked lists
     node *cursor = table[index];
 
-    // search through the linked list, if word not found set couser to the next element, if found
-    // return true
+    // Access linked list at that index in the hash table and traverse it
     while (cursor != NULL)
     {
+        // If the word is found return true, else move cursor to the next node
         if (strcasecmp(cursor->word, word) != 0)
         {
             cursor = cursor->next;
@@ -47,12 +48,14 @@ bool check(const char *word)
             return true;
         }
     }
+
     return false;
 }
 
 // Hashes word to a number
 unsigned int hash(const char *word)
 {
+    // This is the function I came up with, it's not as fast as the staff's implementation but significantly faster than the one from the distribution code
     int points = 0;
 
     for (int i = 0, len = strlen(word); i < len; i++)
@@ -66,33 +69,41 @@ unsigned int hash(const char *word)
 // Loads dictionary into memory, returning true if successful, else false
 bool load(const char *dictionary)
 {
-    // Open the dictionary file
-    FILE *source = fopen(dictionary, "r");
-    if (source == NULL)
+    // Open dictionary file
+    FILE *file = fopen(dictionary, "r");
+
+    if (file == NULL)
     {
         return false;
     }
 
-    // declar word variable
-    char scannedWord[LENGTH + 1];
-    // Read each word in the file
-    while (fscanf(source, "%s", scannedWord) != EOF)
+    char word[LENGTH + 1];
+
+    // Read strings from file one at a time
+    while (fscanf(file, "%s", word) != EOF)
     {
+        // Create a new node for each word
         node *n = malloc(sizeof(node));
+
         if (n == NULL)
         {
             return false;
         }
-        strcpy(n->word, scannedWord);
+
+        // Copy word into node and set the next node to NULL
+        strcpy(n->word, word);
         n->next = NULL;
 
-        // Add each word to the hash table
-        int index = hash(scannedWord);
+        // Hash word to obtain a hash value
+        int index = hash(word);
+
+        // Insert node into hash table in the corresponding bucket
+        n->next = table[index];
         table[index] = n;
         counter++;
     }
-    // Close the dictionary file
-    fclose(source);
+
+    fclose(file);
 
     return true;
 }
@@ -106,12 +117,15 @@ unsigned int size(void)
 // Unloads dictionary from memory, returning true if successful, else false
 bool unload(void)
 {
+    // Cursor to move through the linked lists
     node *cursor = NULL;
 
+    // Iterating through the buckets of the hash table
     for (int i = 0; i < N; i++)
     {
         cursor = table[i];
 
+        // Iterate through the linked lists and free the allocated memory for it's nodes
         while (cursor != NULL)
         {
             node *temp = cursor;
@@ -120,5 +134,6 @@ bool unload(void)
             free(temp);
         }
     }
-    return false;
+
+    return true;
 }
