@@ -50,7 +50,7 @@ bool load(const char *dictionary)
     {
         printf("%s\n", word);
         node *n = malloc(sizeof(note));
-        strcpy(n->word, "Hello");
+        strcpy(n->word, word);
     }
 
         // Add each word to the hash table
