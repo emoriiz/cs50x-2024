@@ -58,14 +58,13 @@ bool load(const char *dictionary)
             return false;
         }
         strcpy(n->word, scannedWord);
-        n -> next = null;
-        list = n;
-        free(n);
-    }
+        n -> next = NULL;
 
         // Add each word to the hash table
+        list = n;
 
-
+        free(n);
+    }
     // Close the dictionary file
     fclose(source);
 
