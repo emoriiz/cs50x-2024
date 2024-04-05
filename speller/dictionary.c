@@ -37,7 +37,7 @@ bool load(const char *dictionary)
 {
     // Open the dictionary file
     FILE *source = fopen(dictionary, "r");
-    if (soure == NULL)
+    if (source == NULL)
     {
         return;
     }
@@ -45,7 +45,7 @@ bool load(const char *dictionary)
     // Read each word in the file
     while (fscanf(soure, "%S", word) != EOF)
     {
-        
+
     }
 
         // Add each word to the hash table
