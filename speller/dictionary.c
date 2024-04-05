@@ -86,7 +86,7 @@ bool load(const char *dictionary)
         int index = hash(scannedWord);
         table[index] = n;
         counter++;
-        //free(n);
+        free(n);
     }
     // Close the dictionary file
     fclose(source);
