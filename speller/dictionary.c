@@ -54,6 +54,9 @@ bool load(const char *dictionary)
         printf("%s\n", scannedWord);
         node *n = malloc(sizeof(note));
         strcpy(n->word, scannedWord);
+        n -> next = list;
+        list = n;
+        free(n);
     }
 
         // Add each word to the hash table
