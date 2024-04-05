@@ -60,16 +60,12 @@ bool load(const char *dictionary)
     }
 
         // Add each word to the hash table
+        
 
     // Close the dictionary file
     fclose(source);
 
-
-    // hilfen
-    // node *n = malloc(sizeof(note));
-    // strcpy(n->word, "Hello");
-    // n->next = NULL;
-    return false;
+    return true;
 }
 
 // Returns number of words in dictionary if loaded, else 0 if not yet loaded
