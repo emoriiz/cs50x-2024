@@ -3,6 +3,8 @@
 #include <ctype.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include "dictionary.h"
 
@@ -55,16 +57,16 @@ bool load(const char *dictionary)
     while (fscanf(source, "%s", scannedWord) != EOF)
     {
         printf("%s\n", scannedWord);
-        node *n = malloc(sizeof(note));
+        node *n = malloc(sizeof(node));
         if (n == NULL)
         {
             return false;
         }
         strcpy(n->word, scannedWord);
-        n -> next = NULL;
+        n->next = NULL;
 
         // Add each word to the hash table
-        int index = hash(word);
+        int index = hash(scannedWord);
         table[index] = n;
         counter++;
         free(n);
