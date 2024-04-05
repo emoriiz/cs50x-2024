@@ -13,6 +13,9 @@ typedef struct node
     struct node *next;
 } node;
 
+// counter for the number of words in the dictionary
+int counter = 0;
+
 // TODO: Choose number of buckets in hash table
 const unsigned int N = 26;
 
@@ -63,7 +66,7 @@ bool load(const char *dictionary)
         // Add each word to the hash table
         int index = hash(word);
         table[index] = n;
-
+        counter++;
         free(n);
     }
     // Close the dictionary file
