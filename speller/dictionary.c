@@ -72,7 +72,7 @@ bool load(const char *dictionary)
     {
         return false;
     }
-    
+
     // declar word variable
     char scannedWord[LENGTH + 1];
     // Read each word in the file
@@ -90,7 +90,6 @@ bool load(const char *dictionary)
         int index = hash(scannedWord);
         table[index] = n;
         counter++;
-        free(n);
     }
     // Close the dictionary file
     fclose(source);
