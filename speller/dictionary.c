@@ -2,6 +2,7 @@
 
 #include <ctype.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 #include "dictionary.h"
 
@@ -45,7 +46,7 @@ bool load(const char *dictionary)
     // declar word variable
     char word[LENGTH + 1];
     // Read each word in the file
-    while (fscanf(soure, "%S", word) != EOF)
+    while (fscanf(source, "%s", word) != EOF)
     {
         printf("%s\n", word);
     }
