@@ -44,13 +44,13 @@ bool load(const char *dictionary)
     }
 
     // declar word variable
-    char word[LENGTH + 1];
+    char scannedWord[LENGTH + 1];
     // Read each word in the file
-    while (fscanf(source, "%s", word) != EOF)
+    while (fscanf(source, "%s", scannedWord) != EOF)
     {
-        printf("%s\n", word);
+        printf("%s\n", scannedWord);
         node *n = malloc(sizeof(note));
-        strcpy(n->word, word);
+        strcpy(n->word, scannedWord);
     }
 
         // Add each word to the hash table
