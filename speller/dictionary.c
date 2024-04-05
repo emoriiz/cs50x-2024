@@ -34,7 +34,9 @@ bool check(const char *word)
 // Hashes word to a number
 unsigned int hash(const char *word)
 {
-    // TODO: Improve this hash function
+    int index = 0;
+
+    word[0]
     return toupper(word[0]) - 'A';
 }
 
