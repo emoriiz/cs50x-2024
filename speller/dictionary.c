@@ -43,6 +43,7 @@ bool load(const char *dictionary)
     }
 
     // Read each word in the file
+    char word[]
     fscanf(soure, "%S", word);
 
         // Add each word to the hash table
