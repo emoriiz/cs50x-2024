@@ -56,7 +56,6 @@ bool load(const char *dictionary)
     // Read each word in the file
     while (fscanf(source, "%s", scannedWord) != EOF)
     {
-        printf("%s\n", scannedWord);
         node *n = malloc(sizeof(node));
         if (n == NULL)
         {
