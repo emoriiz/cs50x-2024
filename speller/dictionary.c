@@ -101,6 +101,20 @@ unsigned int size(void)
 // Unloads dictionary from memory, returning true if successful, else false
 bool unload(void)
 {
-    // TODO
+    node *cursor = NULL;
+
+    for (int i = 0; i < N; i++)
+    {
+        cursor = table[i];
+
+        while (cursor != NULL)
+        {
+            node *temp = cursor;
+            cursor = cursor->next;
+
+            free(temp);
+        }
+    }
+
     return false;
 }
