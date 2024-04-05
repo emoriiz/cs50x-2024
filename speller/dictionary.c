@@ -39,7 +39,7 @@ bool load(const char *dictionary)
     FILE *source = fopen(dictionary, "r");
     if (soure == NULL)
     {
-        //
+        return;
     }
 
     // Read each word in the file
