@@ -36,6 +36,13 @@ unsigned int hash(const char *word)
 bool load(const char *dictionary)
 {
     // TODO
+
+
+
+    // hilfen
+    // node *n = malloc(sizeof(note));
+    // strcpy(n->word, "Hello");
+    // n->next = NULL;
     return false;
 }
 
