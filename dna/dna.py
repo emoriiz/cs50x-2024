@@ -4,11 +4,14 @@ import sys
 
 def main():
 
-    # TODO: Check for command-line usage
+    # Check for command-line usage
         if len(sys.argv) != 3:
             print("need two command-line arguments")
+            print(sys.argv[2])
 
     # TODO: Read database file into a variable
+        with open(sys.argv[1], "r") as file:
+            reader = csv.reader(file)
 
     # TODO: Read DNA sequence file into a variable
 
