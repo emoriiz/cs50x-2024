@@ -5,5 +5,8 @@ while True:
     except ValueError:
         print("Not a Number")
 
+space = height - 1
+
 for i in range(height):
     print("#")
+    space -= 1
