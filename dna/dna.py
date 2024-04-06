@@ -5,8 +5,11 @@ import sys
 def main():
 
     # TODO: Check for command-line usage
-    if len(sys.argv) == 3:
-        print("2")
+    while True:
+        if len(sys.argv) != 3:
+            print("need two command-line arguments")
+        else:
+            break
 
     # TODO: Read database file into a variable
 
