@@ -5,7 +5,7 @@ while True:
     except ValueError:
         print("Not a Number")
 
-space = height
+space = height - 1
 i = 1
 
 while i <= height:
