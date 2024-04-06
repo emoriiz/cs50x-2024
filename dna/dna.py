@@ -5,7 +5,7 @@ import sys
 def main():
 
     # TODO: Check for command-line usage
-    if sys.argc == 2:
+    if sys.argv == 2:
         print("2")
 
     # TODO: Read database file into a variable
