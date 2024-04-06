@@ -1,6 +1,6 @@
 while True:
     try:
-        change = int(input("Change: "))
+        change = float(input("Change: "))
         if change > 0:
             change *= 100
             break
