@@ -19,15 +19,27 @@ def main()
 
 
 def count_letters(text):
-    #TODO
+    letters = 0
+
+    for character in sentence:
+        if character.isalpha():
+            letters += 1
+
+    return letters
 
 
 def count_words(text):
-    #TODO
+    return len(text.split)
 
 
 def count_sentences(text):
+    sentences = 0
 
+    for character in test:
+        if character in [".", "?", "!"]:
+            sentences += 1
+
+    return sentences
 
 
 main()
