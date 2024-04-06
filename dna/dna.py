@@ -5,11 +5,8 @@ import sys
 def main():
 
     # TODO: Check for command-line usage
-    while True:
         if len(sys.argv) != 3:
             print("need two command-line arguments")
-        else:
-            break
 
     # TODO: Read database file into a variable
 
@@ -18,8 +15,6 @@ def main():
     # TODO: Find longest match of each STR in DNA sequence
 
     # TODO: Check database for matching profiles
-
-    return
 
 
 def longest_match(sequence, subsequence):
