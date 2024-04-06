@@ -1,7 +1,8 @@
 while True:
     try:
         height = int(input("Height: "))
-        break
+        if height > 0:
+            break
     except ValueError:
         print("Not a Number")
 
