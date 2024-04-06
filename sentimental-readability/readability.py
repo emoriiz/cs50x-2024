@@ -1,4 +1,4 @@
-def main()
+f main():
     text = get_string("Text: ")
 
     letters = count_letters(text)
@@ -21,7 +21,7 @@ def main()
 def count_letters(text):
     letters = 0
 
-    for character in sentence:
+    for character in text:
         if character.isalpha():
             letters += 1
 
