@@ -31,13 +31,13 @@ def count_letters(text):
 
 
 def count_words(text):
-    return len(text.split)
+    return len(text.split())
 
 
 def count_sentences(text):
     sentences = 0
 
-    for character in test:
+    for character in text:
         if character in [".", "?", "!"]:
             sentences += 1
 
