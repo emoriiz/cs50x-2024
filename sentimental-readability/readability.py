@@ -27,7 +27,7 @@ def count_words(text):
 
 
 def count_sentences(text):
-    #TODO
+
 
 
 main()
