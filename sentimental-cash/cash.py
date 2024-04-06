@@ -1,6 +1,12 @@
-from cs50 import get_float
+while True:
+    try:
+        change = int(input("Change: "))
+        if change > 0:
+            change *= 100
+            break
+    except ValueError:
+        print("Not a Number")
 
-change = (get_float("Change: ") * 100)
 coins = 0
 
 while change >= 25:
