@@ -1,8 +1,6 @@
-height = input("Height: ")
-
 while True:
     try:
-        height = int(height)
+        height = int(input("Height: "))
         break
     except ValueError:
         print("Not a Number")
