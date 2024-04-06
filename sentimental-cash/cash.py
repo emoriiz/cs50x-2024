@@ -1,22 +1,22 @@
 from cs50 import get_float
 
-change = get_float("Change: ")
+change = (get_float("Change: ") * 100)
 coins = 0
 
-while change >= 0.25:
-    change -= 0.25
+while change >= 25:
+    change -= 25
     coins += 1
 
-while change >= 0.10:
-    change -= 0.10
+while change >= 10:
+    change -= 10
     coins += 1
 
-while change >= 0.05:
-    change -= 0.05
+while change >= 5:
+    change -= 5
     coins += 1
 
-while change >= 0.01:
-    change -= 0.01
+while change >= 1:
+    change -= 1
     coins += 1
 
 print(coins)
