@@ -5,15 +5,19 @@ import sys
 def main():
 
     # Check for command-line usage
-        if len(sys.argv) != 3:
-            print("need two command-line arguments")
-            print(sys.argv[2])
+    if len(sys.argv) != 3:
+        print("need two command-line arguments")
 
-    # TODO: Read database file into a variable
-        with open(sys.argv[1], "r") as file:
+
+    # Read database file into a variable
+    with open(sys.argv[2], "r") as file:
+        reader = csv.reader(file)
+
+
+    # Read DNA sequence file into a variable
+    with open(sys.argv[3], "r") as file:
             reader = csv.reader(file)
 
-    # TODO: Read DNA sequence file into a variable
 
     # TODO: Find longest match of each STR in DNA sequence
 
