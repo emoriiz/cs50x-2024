@@ -8,5 +8,5 @@ while True:
 space = height - 1
 
 for i in range(height):
-    print(f" ")
+    print(f" " * space + "#" * i)
     space -= 1
