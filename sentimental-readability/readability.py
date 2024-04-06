@@ -1,5 +1,6 @@
 from cs50 import get_string
 
+
 def main():
     text = get_string("Text: ")
 
@@ -17,7 +18,7 @@ def main():
     elif (index < 1):
         print("Before Grade 1")
     else:
-        print(f"Grade " + index)
+        print(f"Grade {index}")
 
 
 def count_letters(text):
