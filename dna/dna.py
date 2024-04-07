@@ -19,24 +19,17 @@ def main():
             for row in reader:
                 database.append(row)
 
-            for value in database:
-                print(value)
-
 
         # Read DNA sequence file into a variable
         with open(sys.argv[2], "r") as file:
             sequence = file.read()
-
-            for value in sequence:
-                print(value, end="")
-
 
 
         # Find longest match of each STR in DNA sequence
         for i in range(1, len(database[0])):
             subsequence = "".join(x for x in database[0][i])
 
-            results[subsequence] = longest_match(sequence, subsequence)
+            str[subsequence] = longest_match(sequence, subsequence)
 
         sequenceDNA = list(str.values())
 
@@ -44,8 +37,10 @@ def main():
         for person in database[1:][0:]:
             personDNA = [int(i) for i in person[1:]]
 
-            if personDNA == sequenceDNA
+            if personDNA == sequenceDNA:
                 sys.exit(person[0])
+
+        print("Found no match")
 
 def longest_match(sequence, subsequence):
     """Returns length of longest run of subsequence in sequence."""
