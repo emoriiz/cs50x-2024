@@ -6,6 +6,8 @@ def main():
 
     # list
     database = []
+    # dictionary
+    
 
     # Check for command-line usage
     if len(sys.argv) != 3:
