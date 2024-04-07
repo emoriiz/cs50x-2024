@@ -4,7 +4,7 @@ import sys
 
 def main():
 
-    dna = []
+    database = []
 
     # Check for command-line usage
     if len(sys.argv) != 3:
@@ -15,9 +15,9 @@ def main():
     with open(sys.argv[1], "r") as file:
         reader = csv.DictReader(file)
         for row in reader:
-            dna.append(row)
+            database.append(row)
 
-        for value in dna:
+        for value in database:
             print(value)
 
 
