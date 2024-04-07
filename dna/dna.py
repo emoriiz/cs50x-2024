@@ -21,9 +21,13 @@ def main():
                 print(value)
 
 
-    # Read DNA sequence file into a variable
-    # with open(sys.argv[3], "r") as file:
-            # reader = csv.reader(file)
+        # Read DNA sequence file into a variable
+        with open(sys.argv[2], "r") as file:
+            sequence = file.read()
+
+            for value in sequence:
+                print(value)
+
 
 
     # TODO: Find longest match of each STR in DNA sequence
