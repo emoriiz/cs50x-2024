@@ -4,19 +4,23 @@ import sys
 
 def main():
 
+    dna = []
+
     # Check for command-line usage
     if len(sys.argv) != 3:
         print("need two command-line arguments")
 
 
     # Read database file into a variable
-    with open(sys.argv[2], "r") as file:
-        reader = csv.reader(file)
+    with open(sys.argv[1], "r") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            print(row)
 
 
     # Read DNA sequence file into a variable
-    with open(sys.argv[3], "r") as file:
-            reader = csv.reader(file)
+    # with open(sys.argv[3], "r") as file:
+            # reader = csv.reader(file)
 
 
     # TODO: Find longest match of each STR in DNA sequence
