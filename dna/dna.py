@@ -26,7 +26,7 @@ def main():
             sequence = file.read()
 
             for value in sequence:
-                print(value)
+                print(value, end="")
 
 
 
