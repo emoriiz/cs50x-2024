@@ -11,7 +11,8 @@ def main():
     while True:
         if len(sys.argv) != 3:
             print("need two command-line arguments")
-        elif:
+            break
+        else:
             break
 
 
