@@ -38,7 +38,7 @@ def main():
             if personDNA == sequenceDNA:
                 sys.exit(person[0])
 
-        print("Found no match")
+        print("No match")
 
 
 def longest_match(sequence, subsequence):
