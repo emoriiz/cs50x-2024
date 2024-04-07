@@ -36,6 +36,9 @@ def main():
         for i in range(1, len(database[0])):
             subsequence = "".join(x for x in database[0][i])
 
+            results[subsequence] = longest_match(sequence, subsequence)
+
+        dna = list(str.values())
 
         # TODO: Check database for matching profiles
 
