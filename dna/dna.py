@@ -8,8 +8,11 @@ def main():
     database = []
 
     # Check for command-line usage
-    if len(sys.argv) != 3:
-        print("need two command-line arguments")
+    while True:
+        if len(sys.argv) != 3:
+            print("need two command-line arguments")
+        elif:
+            break
 
 
     # Read database file into a variable
