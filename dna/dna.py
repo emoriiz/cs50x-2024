@@ -14,7 +14,7 @@ def main():
 
     # Read database file into a variable
     with open(sys.argv[1], "r") as file:
-        reader = csv.DictReader(file)
+        reader = csv.reader(file)
         for row in reader:
             database.append(row)
 
