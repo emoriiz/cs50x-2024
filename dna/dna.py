@@ -8,22 +8,17 @@ def main():
     database = []
 
     # Check for command-line usage
-    while True:
-        if len(sys.argv) != 3:
-            print("need two command-line arguments")
-            break
-        else:
-            break
+    if len(sys.argv) != 3:
+        print("need two command-line arguments")
+    else:
+        # Read database file into a variable
+        with open(sys.argv[1], "r") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                database.append(row)
 
-
-    # Read database file into a variable
-    with open(sys.argv[1], "r") as file:
-        reader = csv.reader(file)
-        for row in reader:
-            database.append(row)
-
-        for value in database:
-            print(value)
+            for value in database:
+                print(value)
 
 
     # Read DNA sequence file into a variable
