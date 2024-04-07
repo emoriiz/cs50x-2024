@@ -4,6 +4,7 @@ import sys
 
 def main():
 
+    # list
     database = []
 
     # Check for command-line usage
