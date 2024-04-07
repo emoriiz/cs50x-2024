@@ -7,7 +7,7 @@ def main():
     # list
     database = []
     # dictionary
-    
+    str = {}
 
     # Check for command-line usage
     if len(sys.argv) != 3:
