@@ -38,10 +38,14 @@ def main():
 
             results[subsequence] = longest_match(sequence, subsequence)
 
-        dna = list(str.values())
+        sequenceDNA = list(str.values())
 
-        # TODO: Check database for matching profiles
+        # Check database for matching profiles
+        for person in database[1:][0:]:
+            personDNA = [int(i) for i in person[1:]]
 
+            if personDNA == sequenceDNA
+                sys.exit(person[0])
 
 def longest_match(sequence, subsequence):
     """Returns length of longest run of subsequence in sequence."""
