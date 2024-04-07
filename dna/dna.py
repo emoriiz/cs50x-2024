@@ -32,10 +32,10 @@ def main():
 
 
 
-        # TODO: Find longest match of each STR in DNA sequence
+        # Find longest match of each STR in DNA sequence
         for i in range(1, len(database[0])):
             subsequence = "".join(x for x in database[0][i])
-            
+
 
         # TODO: Check database for matching profiles
 
