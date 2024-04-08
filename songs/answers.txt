@@ -1,0 +1,12 @@
+1.
+With this sql query SELECT AVG(energy), AVG(valence), AVG(danceability) FROM songs;
+we get this values
++-------------+--------------+-------------------+
+| AVG(energy) | AVG(valence) | AVG(danceability) |
++-------------+--------------+-------------------+
+| 0.65906     | 0.484443     | 0.71646           |
++-------------+--------------+-------------------+
+
+
+
+2.
