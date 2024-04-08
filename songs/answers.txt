@@ -11,3 +11,11 @@ based on the values, I would classify the audio aura as orange
 
 
 2.
+Hypotheses:
+Limited data: The calculation is based on few features and songs, which may not fully capture the diversity of the listener's preferences.
+Lack of context: The calculation does not take into account the context of listening, which may lead to an inaccurate representation of preferences and emotions.
+Subjectivity of features: The selection of features may not reflect all relevant aspects.
+Improved methods:
+Inclusion of user feedback
+Consideration of extended features
+Use of machine learning models
