@@ -7,6 +7,7 @@ we get this values
 | 0.65906     | 0.484443     | 0.71646           |
 +-------------+--------------+-------------------+
 
+based on the values, I would classify the audio aura as orange
 
 
 2.
