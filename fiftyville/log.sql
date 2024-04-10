@@ -84,3 +84,6 @@ SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day
 -------------------------------------------------------------------------------------------------------------------------------------------------
 
 SELECT id, name, phone_number, passport_number, license_plate FROM people JOIN  WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= 25;
+
+
+SELECT name FROM songs WHERE artist_id = (SELECT id FROM artists WHERE name = 'Post Malone');
