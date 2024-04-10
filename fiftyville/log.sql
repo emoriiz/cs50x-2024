@@ -207,6 +207,6 @@ SELECT id, hour, minute FROM flights WHERE day = '29' AND month = '07' AND year 
 +----+------+--------+
 
 
--- earliest flight at 8:20 with the id 36.
+-- Earliest flight at 8:20 with the id 36.
 
 
