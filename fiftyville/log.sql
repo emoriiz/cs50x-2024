@@ -60,7 +60,7 @@ SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = 
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
--- not important
+
 
 -- We know that within 10 minutes of the theft the thief left the parking lot in a car.
 SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= 25;
@@ -78,20 +78,7 @@ SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day
 | 10   | 23     | 0NTHK55       | exit     |
 +------+--------+---------------+----------+
 
--- unfortunately there are too many license plates and the license plates don't help us here.
-
-
-SELECT people.id, people.name, people.phone_number, people.passport_number, people.license_plate
-FROM people
-JOIN (
-    SELECT DISTINCT license_plate
-    FROM bakery_security_logs
-    WHERE day = '28' AND month = '07' AND year = '2023'
-        AND hour = '10' AND minute >= '15' AND minute <= '25'
-) ON people.license_plate = bakery_security_logs.license_plate;
-
-
-
+--
 SELECT id, name, phone_number, passport_number, people.license_plate
 FROM people
 JOIN (
@@ -100,6 +87,19 @@ JOIN (
     WHERE day = '28' AND month = '07' AND year = '2023'
         AND hour = '10' AND minute >= '15' AND minute <= '25'
 ) AS b ON people.license_plate = b.license_plate;
+
++--------+---------+----------------+-----------------+---------------+
+|   id   |  name   |  phone_number  | passport_number | license_plate |
++--------+---------+----------------+-----------------+---------------+
+| 221103 | Vanessa | (725) 555-4692 | 2963008352      | 5P2BI95       |
+| 686048 | Bruce   | (367) 555-5533 | 5773159633      | 94KL13X       |
+| 243696 | Barry   | (301) 555-4174 | 7526138472      | 6P58WS2       |
+| 467400 | Luca    | (389) 555-5198 | 8496433585      | 4328GD8       |
+| 398010 | Sofia   | (130) 555-0289 | 1695452385      | G412CB7       |
+| 396669 | Iman    | (829) 555-5269 | 7049073643      | L93JTIZ       |
+| 514354 | Diana   | (770) 555-1861 | 3592750733      | 322W7JE       |
+| 560886 | Kelsey  | (499) 555-9472 | 8294398571      | 0NTHK55       |
++--------+---------+----------------+-----------------+---------------+
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
