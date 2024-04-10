@@ -78,7 +78,7 @@ SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day
 | 10   | 23     | 0NTHK55       | exit     |
 +------+--------+---------------+----------+
 
---
+-- Now we search for the personal darts via the license plates in the table people.
 SELECT id, name, phone_number, passport_number, people.license_plate
 FROM people
 JOIN (
@@ -101,6 +101,7 @@ JOIN (
 | 560886 | Kelsey  | (499) 555-9472 | 8294398571      | 0NTHK55       |
 +--------+---------+----------------+-----------------+---------------+
 
+-- It must be one of these 8 people.
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
 
