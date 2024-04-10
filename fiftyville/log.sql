@@ -222,4 +222,15 @@ SELECT seat, people.name FROM passengers JOIN people ON people.passport_number =
 | 4A   | Bruce |
 +------+-------+
 
+-- Only Bruce is on the passenger list. The investigation that has taken place means that he is the thief.
 
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+
++----------------+----------------+
+|     caller     |    receiver    |
++----------------+----------------+
+| (367) 555-5533 | (375) 555-8161 | -> Bruce (caller)
+| (770) 555-1861 | (725) 555-3243 | -> Diana (caller)
++----------------+----------------+
