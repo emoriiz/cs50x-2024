@@ -123,7 +123,7 @@ SELECT account_number, transaction_type, amount FROM atm_transactions WHERE day 
 | 26013199       | withdraw         | 35     |
 +----------------+------------------+--------+
 
-
+-- Now we are looking for the names of the people at the atm.
 SELECT atm_transactions.account_number, people.id, people.name, people.phone_number, people.passport_number, people.license_plate
 FROM atm_transactions
 JOIN bank_accounts ON atm_transactions.account_number = bank_accounts.account_number
@@ -154,3 +154,8 @@ WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett 
 | 396669 | Iman    | (829) 555-5269 | 7049073643      | L93JTIZ       |
 | 514354 | Diana   | (770) 555-1861 | 3592750733      | 322W7JE       |
 +--------+---------+----------------+-----------------+---------------+
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+-- phone
+
