@@ -194,4 +194,19 @@ SELECT caller, receiver FROM phone_calls WHERE day = '28' AND month = '07' AND y
 -------------------------------------------------------------------------------------------------------------------------------------------------
 -- earliest flight
 
+SELECT id, hour, minute FROM flights WHERE day = '29' AND month = '07' AND year = '2023' ORDER BY hour;
+
++----+------+--------+
+| id | hour | minute |
++----+------+--------+
+| 36 | 8    | 20     |
+| 43 | 9    | 30     |
+| 23 | 12   | 15     |
+| 53 | 15   | 20     |
+| 18 | 16   | 0      |
++----+------+--------+
+
+
+-- earliest flight at 8:20 with the id 36.
+
 
