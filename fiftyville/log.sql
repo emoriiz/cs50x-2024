@@ -201,7 +201,7 @@ SELECT caller, receiver FROM phone_calls WHERE day = '28' AND month = '07' AND y
 -------------------------------------------------------------------------------------------------------------------------------------------------
 -- earliest flight
 
--- 
+-- We know that the thief wants to take the earliest flight out of town the next day.
 SELECT id, hour, minute FROM flights
 WHERE day = '29' AND month = '07' AND year = '2023' ORDER BY hour;
 
@@ -222,7 +222,7 @@ WHERE day = '29' AND month = '07' AND year = '2023' ORDER BY hour;
 -------------------------------------------------------------------------------------------------------------------------------------------------
 -- detect the thief
 
--- Of the remaining suspects, Bruce and Diana, we search the passenger list to see which of them has a ticket.
+-- Of the remaining suspects, Bruce and Diana, we search the passenger list from froght 36 to see which of them has a ticket.
 SELECT seat, people.name
 FROM passengers
 JOIN people ON people.passport_number = passengers.passport_number
