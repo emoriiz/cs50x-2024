@@ -106,7 +106,7 @@ JOIN (
 -------------------------------------------------------------------------------------------------------------------------------------------------
 -- atm
 
--- 
+-- We know that the thief was at the Leggett Street ATM in the morning.
 SELECT account_number, transaction_type, amount FROM atm_transactions WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett Street';
 
 +----------------+------------------+--------+
