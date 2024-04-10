@@ -126,4 +126,6 @@ SELECT account_number, transaction_type, amount FROM atm_transactions WHERE day 
 
 SELECT atm_transactions.account_number, people.id, people.name, people.phone_number, people.passport_number, people.license_plate
 FROM atm_transactions
+JOIN bank_accounts ON atm_transactions.account_number = bank_accounts.account_number
+JOIN people ON bank_accounts.person_id = people.id
 WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett Street';
