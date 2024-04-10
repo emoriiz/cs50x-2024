@@ -226,7 +226,7 @@ SELECT seat, people.name FROM passengers JOIN people ON people.passport_number =
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
-
+-- catching the accomplice
 
 +----------------+----------------+
 |     caller     |    receiver    |
