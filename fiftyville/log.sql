@@ -61,14 +61,12 @@ SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
 
--- 
-SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10';
+--
+SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= 25;
 
 +------+--------+---------------+----------+
 | hour | minute | license_plate | activity |
 +------+--------+---------------+----------+
-| 10   | 8      | R3G7486       | entrance |
-| 10   | 14     | 13FNH73       | entrance |
 | 10   | 16     | 5P2BI95       | exit     |
 | 10   | 18     | 94KL13X       | exit     |
 | 10   | 18     | 6P58WS2       | exit     |
@@ -77,8 +75,4 @@ SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day
 | 10   | 21     | L93JTIZ       | exit     |
 | 10   | 23     | 322W7JE       | exit     |
 | 10   | 23     | 0NTHK55       | exit     |
-| 10   | 35     | 1106N58       | exit     |
-| 10   | 42     | NRYN856       | entrance |
-| 10   | 44     | WD5M8I6       | entrance |
-| 10   | 55     | V47T75I       | entrance |
 +------+--------+---------------+----------+
