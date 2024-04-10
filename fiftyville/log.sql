@@ -210,6 +210,10 @@ SELECT id, hour, minute FROM flights WHERE day = '29' AND month = '07' AND year 
 -- Earliest flight at 8:20 with the id 36.
 
 
+-------------------------------------------------------------------------------------------------------------------------------------------------
+-- detect the thief
+
+
 SELECT seat, people.name FROM passengers JOIN people ON people.passport_number = passengers.passport_number WHERE flight_id = '36' AND people.passport_number = 3592750733 OR people.passport_number = 5773159633;
 
 +------+-------+
