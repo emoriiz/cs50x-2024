@@ -235,3 +235,12 @@ SELECT seat, people.name FROM passengers JOIN people ON people.passport_number =
 +----------------+----------------+
 
 -- Since we have caught Bruce as a thief and through the past investigation of the phone call we can convict the accomplice.
+SELECT name FROM people WHERE phone_number = '(375) 555-8161';
+
++-------+
+| name  |
++-------+
+| Robin |
++-------+
+
+
