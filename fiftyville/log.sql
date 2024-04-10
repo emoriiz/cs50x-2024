@@ -16,7 +16,7 @@ SELECT description FROM crime_scene_reports WHERE day = '28' AND month = '07' AN
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
-
+-- interviews
 
 -- We know that three interviews were conducted and that the bakery was mentioned in all of them. So we look for the transcripts in the interviews table.
 SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = '2023' AND transcript LIKE '%bakery%';
@@ -60,7 +60,7 @@ SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = 
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
-
+-- license_plate
 
 -- We know that within 10 minutes of the theft the thief left the parking lot in a car.
 SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= 25;
@@ -104,4 +104,21 @@ JOIN (
 -- It must be one of these 8 people.
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
+-- atm
 
+-- 
+SELECT account_number, transaction_type, amount FROM atm_transactions WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett Street';
+
++----------------+------------------+--------+
+| account_number | transaction_type | amount |
++----------------+------------------+--------+
+| 28500762       | withdraw         | 48     |
+| 28296815       | withdraw         | 20     |
+| 76054385       | withdraw         | 60     |
+| 49610011       | withdraw         | 50     |
+| 16153065       | withdraw         | 80     |
+| 86363979       | deposit          | 10     |
+| 25506511       | withdraw         | 20     |
+| 81061156       | withdraw         | 30     |
+| 26013199       | withdraw         | 35     |
++----------------+------------------+--------+
