@@ -122,3 +122,6 @@ SELECT account_number, transaction_type, amount FROM atm_transactions WHERE day 
 | 81061156       | withdraw         | 30     |
 | 26013199       | withdraw         | 35     |
 +----------------+------------------+--------+
+
+
+SELECT account_number FROM atm_transactions WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett Street';
