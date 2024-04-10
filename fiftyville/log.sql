@@ -17,6 +17,8 @@ SELECT description FROM crime_scene_reports WHERE day = '28' AND month = '07' AN
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
 
+
+-- We know that three interviews were conducted and that the bakery was mentioned in all of them. So we look for the transcripts in the interviews table.
 SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = '2023' AND transcript LIKE '%bakery%';
 
 -- we got:
