@@ -83,3 +83,4 @@ SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
 
+SELECT hour, minute, activity, license_plate, people.id, people.name FROM bakery_security_logs WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= 25;
