@@ -32,6 +32,13 @@ SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = 
 -- In the call, I heard the thief say that they were planning to take the earliest flight out of Fiftyville tomorrow.
 -- The thief then asked the person on the other end of the phone to purchase the flight ticket.
 
+-- important information from the interviews:
+-- - within 10 minutes of the theft car in parking lot -> cameras
+-- - early the same day at the ATM on Leggett Street the thief withdrew money -> atm
+-- - after the robbery, the thief spoke on the phone for less than a minute
+-- - the thief wants to take the earliest flight out of fiftyvill the day after the robbery -> flights
+-- - other person on the phone should book flight
+
 
 -- german:
 -- Irgendwann innerhalb von zehn Minuten nach dem Diebstahl sah ich, wie der Dieb auf dem Parkplatz der Bäckerei in ein Auto stieg und wegfuhr.
@@ -43,3 +50,16 @@ SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = 
 -- Als der Dieb die Bäckerei verließ, rief er jemanden an, der weniger als eine Minute lang mit ihm sprach.
 -- In dem Gespräch hörte ich den Dieb sagen, dass er morgen den frühesten Flug aus Fiftyville nehmen wolle.
 -- Der Dieb bat dann die Person am anderen Ende des Telefons, das Flugticket zu kaufen.
+
+-- wichtige Informationen aus den Interviews:
+-- - innerhalb von 10 Minuten nach dem diebstahl auto am parkplatz -> kameras
+-- - früh am selben tag am geldautomaten in der Leggett Street hob der dieb geld ab -> atm
+-- - nach dem überfall sprach der dieb am telefon weniger als eine minute
+-- - dieb will den tag nach dem überfall den frühsten flug aus fiftyvill nehmen -> flüge
+-- - andere person am telefon soll flug buchen
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
