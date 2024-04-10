@@ -232,5 +232,6 @@ SELECT seat, people.name FROM passengers JOIN people ON people.passport_number =
 |     caller     |    receiver    |
 +----------------+----------------+
 | (367) 555-5533 | (375) 555-8161 | -> Bruce (caller)
-| (770) 555-1861 | (725) 555-3243 | -> Diana (caller)
 +----------------+----------------+
+
+-- Since we have caught Bruce as a thief and through the past investigation of the phone call we can convict the accomplice.
