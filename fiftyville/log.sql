@@ -60,8 +60,9 @@ SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = 
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------
+-- not important
 
---
+-- We know that within 10 minutes of the theft the thief left the parking lot in a car.
 SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= 25;
 
 +------+--------+---------------+----------+
@@ -76,3 +77,9 @@ SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day
 | 10   | 23     | 322W7JE       | exit     |
 | 10   | 23     | 0NTHK55       | exit     |
 +------+--------+---------------+----------+
+
+-- unfortunately there are too many license plates and the license plates don't help us here.
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
