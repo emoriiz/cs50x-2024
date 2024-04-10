@@ -124,4 +124,6 @@ SELECT account_number, transaction_type, amount FROM atm_transactions WHERE day 
 +----------------+------------------+--------+
 
 
-SELECT account_number FROM atm_transactions WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett Street';
+SELECT atm_transactions.account_number, people.id, people.name, people.phone_number, people.passport_number, people.license_plate
+FROM atm_transactions
+WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett Street';
