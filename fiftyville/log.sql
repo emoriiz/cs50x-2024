@@ -2,7 +2,9 @@
 
 
 -- We know that the theft took place on July 28, 2023 in Humphrey Street. We can find out the description using the crime_scene_reports table.
-SELECT description FROM crime_scene_reports WHERE day = '28' AND month = '07' AND year = '2023' AND street = 'Humphrey Street';
+SELECT description
+FROM crime_scene_reports
+WHERE day = '28' AND month = '07' AND year = '2023' AND street = 'Humphrey Street';
 
 -- we got:
 -- Theft of the CS50 duck took place at 10:15am at the Humphrey Street bakery.
