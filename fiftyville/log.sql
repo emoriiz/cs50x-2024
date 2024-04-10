@@ -250,3 +250,10 @@ SELECT name FROM people WHERE phone_number = '(375) 555-8161';
 -- city
 
 -- We know that the flight id is 36 so we can find out the city via the flights and airports tables.
+SELECT city FROM airports WHERE id = (SELECT destination_airport_id FROM flights WHERE id = '36');
+
++---------------+
+|     city      |
++---------------+
+| New York City |
++---------------+
