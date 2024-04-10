@@ -21,7 +21,9 @@ WHERE day = '28' AND month = '07' AND year = '2023' AND street = 'Humphrey Stree
 -- interviews
 
 -- We know that three interviews were conducted and that the bakery was mentioned in all of them. So we look for the transcripts in the interviews table.
-SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = '2023' AND transcript LIKE '%bakery%';
+SELECT transcript
+FROM interviews
+WHERE day = '28' AND month = '07' AND year = '2023' AND transcript LIKE '%bakery%';
 
 -- we got:
 -- Sometime within ten minutes of the theft, I saw the thief get into a car in the bakery parking lot and drive away.
@@ -65,7 +67,9 @@ SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = 
 -- license_plate
 
 -- We know that within 10 minutes of the theft the thief left the parking lot in a car.
-SELECT hour, minute, license_plate, activity FROM bakery_security_logs WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= 25;
+SELECT hour, minute, license_plate, activity
+FROM bakery_security_logs
+WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= 25;
 
 +------+--------+---------------+----------+
 | hour | minute | license_plate | activity |
@@ -86,8 +90,7 @@ FROM people
 JOIN (
     SELECT license_plate
     FROM bakery_security_logs
-    WHERE day = '28' AND month = '07' AND year = '2023'
-        AND hour = '10' AND minute >= '15' AND minute <= '25'
+    WHERE day = '28' AND month = '07' AND year = '2023' AND hour = '10' AND minute >= '15' AND minute <= '25'
 ) AS b ON people.license_plate = b.license_plate;
 
 +--------+---------+----------------+-----------------+---------------+
@@ -109,7 +112,9 @@ JOIN (
 -- atm
 
 -- We know that the thief was at the Leggett Street ATM in the morning.
-SELECT account_number, transaction_type, amount FROM atm_transactions WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett Street';
+SELECT account_number, transaction_type, amount
+FROM atm_transactions
+WHERE day = '28' AND month = '07' AND year = '2023' AND atm_location = 'Leggett Street';
 
 +----------------+------------------+--------+
 | account_number | transaction_type | amount |
@@ -196,7 +201,8 @@ SELECT caller, receiver FROM phone_calls WHERE day = '28' AND month = '07' AND y
 -------------------------------------------------------------------------------------------------------------------------------------------------
 -- earliest flight
 
-SELECT id, hour, minute FROM flights WHERE day = '29' AND month = '07' AND year = '2023' ORDER BY hour;
+SELECT id, hour, minute FROM flights
+WHERE day = '29' AND month = '07' AND year = '2023' ORDER BY hour;
 
 +----+------+--------+
 | id | hour | minute |
@@ -216,7 +222,10 @@ SELECT id, hour, minute FROM flights WHERE day = '29' AND month = '07' AND year 
 -- detect the thief
 
 -- Of the remaining suspects, Bruce and Diana, we search the passenger list to see which of them has a ticket.
-SELECT seat, people.name FROM passengers JOIN people ON people.passport_number = passengers.passport_number WHERE flight_id = '36' AND people.passport_number = 3592750733 OR people.passport_number = 5773159633;
+SELECT seat, people.name
+FROM passengers
+JOIN people ON people.passport_number = passengers.passport_number
+WHERE flight_id = '36' AND people.passport_number = 3592750733 OR people.passport_number = 5773159633;
 
 +------+-------+
 | seat | name  |
@@ -237,7 +246,9 @@ SELECT seat, people.name FROM passengers JOIN people ON people.passport_number =
 +----------------+----------------+
 
 -- Since we have caught Bruce as a thief and through the past investigation of the phone call we can convict the accomplice.
-SELECT name FROM people WHERE phone_number = '(375) 555-8161';
+SELECT name
+FROM people
+WHERE phone_number = '(375) 555-8161';
 
 +-------+
 | name  |
@@ -252,7 +263,9 @@ SELECT name FROM people WHERE phone_number = '(375) 555-8161';
 -- city
 
 -- We know that the flight id is 36 so we can find out the city via the flights and airports tables.
-SELECT city FROM airports WHERE id = (SELECT destination_airport_id FROM flights WHERE id = '36');
+SELECT city
+FROM airports
+WHERE id = (SELECT destination_airport_id FROM flights WHERE id = '36');
 
 +---------------+
 |     city      |
