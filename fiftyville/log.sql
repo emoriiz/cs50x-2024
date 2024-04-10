@@ -19,6 +19,7 @@ SELECT description FROM crime_scene_reports WHERE day = '28' AND month = '07' AN
 
 SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = '2023' AND transcript LIKE '%bakery%';
 
+-- we got:
 -- Sometime within ten minutes of the theft, I saw the thief get into a car in the bakery parking lot and drive away.
 -- If you have security footage from the bakery parking lot, you might want to look for cars that left the parking lot in that time frame.                                                          |
 
@@ -28,3 +29,15 @@ SELECT transcript  FROM interviews WHERE day = '28' AND month = '07' AND year = 
 -- As the thief was leaving the bakery, they called someone who talked to them for less than a minute.
 -- In the call, I heard the thief say that they were planning to take the earliest flight out of Fiftyville tomorrow.
 -- The thief then asked the person on the other end of the phone to purchase the flight ticket.
+
+
+-- german:
+-- Irgendwann innerhalb von zehn Minuten nach dem Diebstahl sah ich, wie der Dieb auf dem Parkplatz der Bäckerei in ein Auto stieg und wegfuhr.
+-- Wenn Sie Sicherheitsvideos vom Parkplatz der Bäckerei haben, können Sie nach Autos suchen, die den Parkplatz in diesem Zeitraum verlassen haben.                                                          |
+
+-- Ich kenne den Namen des Diebes nicht, aber es war jemand, den ich erkannt habe.
+-- Heute früh, bevor ich in Emmas Bäckerei ankam, ging ich am Geldautomaten in der Leggett Street vorbei und sah den Dieb dort Geld abheben.                                                                                                 |
+
+-- Als der Dieb die Bäckerei verließ, rief er jemanden an, der weniger als eine Minute lang mit ihm sprach.
+-- In dem Gespräch hörte ich den Dieb sagen, dass er morgen den frühesten Flug aus Fiftyville nehmen wolle.
+-- Der Dieb bat dann die Person am anderen Ende des Telefons, das Flugticket zu kaufen.
