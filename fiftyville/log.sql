@@ -257,3 +257,5 @@ SELECT city FROM airports WHERE id = (SELECT destination_airport_id FROM flights
 +---------------+
 | New York City |
 +---------------+
+
+-- So the thief has escaped to New York City.
