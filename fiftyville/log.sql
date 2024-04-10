@@ -175,3 +175,11 @@ SELECT caller, receiver FROM phone_calls WHERE day = '28' AND month = '07' AND y
 | (826) 555-1652 | (066) 555-9701 |
 | (338) 555-6650 | (704) 555-2131 |
 +----------------+----------------+
+
+-- After comparing the telephone numbers of the previous suspects, only the following people remain.
++----------------+----------------+
+|     caller     |    receiver    |
++----------------+----------------+
+| (367) 555-5533 | (375) 555-8161 | -> Bruce (caller)
+| (770) 555-1861 | (725) 555-3243 | -> Diana (caller)
++----------------+----------------+
