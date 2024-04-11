@@ -22,7 +22,18 @@
                         incorrectAnswer[i].style.backgroundColor = "red";
                         document.querySelector("#answer1").innerHTML = "Incorrect";
                     });
-                }
+
+                    
+                    let checkButton = document.getElementById("check");
+
+                    checkButton.addEventListener("click", function() {
+                    let userInput = document.querySelector("input").value.toLowerCase();
+                    if (userInput === "anakin") {
+                        document.querySelector("#answer2").innerHTML = "Correct";
+                    } else {
+                        document.querySelector("#answer2").innerHTML = "Incorrect";
+                    }
+                });
             });
         </script>
     </head>
