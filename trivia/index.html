@@ -17,11 +17,12 @@
 
                 let incorrectAnswer = document.querySelector(".Incorrect");
 
-                incorrectAnswer.addEventListener("click", function() {
-                    incorrectAnswer.style.backgroundColor = "red";
-                    document.querySelector("#answer1").innerHTML = "Incorrect";
-
-                });
+                for (let i = 0; i < incorrectAnswer.length; i++){
+                    incorrectAnswer[i].addEventListener("click", function() {
+                        incorrectAnswer[i].style.backgroundColor = "red";
+                        document.querySelector("#answer1").innerHTML = "Incorrect";
+                    });
+                }
             });
         </script>
     </head>
