@@ -11,7 +11,7 @@
 
                 correctAnswer.addEventListener("click", function() {
                     correctAnswer.style.backgroundColor = "green";
-                    document.querySelector("#answer").innerHTML = "Correct";
+                    document.querySelector("#answer1").innerHTML = "Correct";
                 });
 
 
@@ -19,7 +19,7 @@
 
                 incorrectAnswer.addEventListener("click", function() {
                     incorrectAnswer.style.backgroundColor = "red";
-                    document.querySelector("#answer").innerHTML = "Incorrect";
+                    document.querySelector("#answer2").innerHTML = "Incorrect";
 
                 });
             }
@@ -39,7 +39,7 @@
                 <button class="Correct">Kamino</button>
                 <button class="Incorrect">Scarif</button>
                 <button class="Incorrect">Tatooine</button>
-                <p class="answer"></p>
+                <p id="answer1"></p>
             </div>
 
             <div class="section">
@@ -48,7 +48,7 @@
                 <h3>What is the first name of the master of Ashoka in Star Wars?</h3>
                 <input placeholder="answer">
                 <button id="ckeck">Check Answer</button>
-                <p class="answer"></p>
+                <p id="answer2"></p>
             </div>
         </div>
     </body>
