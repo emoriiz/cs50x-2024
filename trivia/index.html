@@ -13,7 +13,16 @@
                     correctAnswer.style.backgroundColor = "green";
                     document.querySelector("#answer").innerHTML = "Correct";
                 });
-            });
+
+
+                let incorrectAnswer = document.querySelector(".Incorrect");
+
+                correctAnswer.addEventListener("click", funktion() {
+                    correctAnswer.style.backgroundColor = "red";
+                    document.querySelector("#answer").innerHTML = "Incorrect";
+
+                });
+            }
         </script>
     </head>
     <body>
