@@ -1,59 +1,7 @@
 HTML tags:
-    link, script, header, h1, nav, a, div, main, h3, footer
+    link, script, header, h1, nav, a, div, main, h3, footer, ...
 
 CSS properties:
-    margin, text-align, 
+    margin, text-align, position, color, width, height, ...
 
-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: middle;
-    margin-bottom: 20px;
-}
 
-p {
-    margin-top: 20px;
-    margin-bottom: 30px;
-}
-
-nav a {
-margin: 0 10px;
-}
-
-.buttonDarkMode {
-margin-left: 20px;
-}
-
-body {
-    text-align: center;
-}
-
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-.dark-mode {
-    background-color: #333;
-    color: #fff;
-}
-
-.playlist {
-    border-radius: 12px;
-    width: 95%;
-    height: 500px;
-    frameBorder: 0;
-    allowfullscreen: 1;
-    allow: autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture;
-    loading: lazy;
-}
-
-footer {
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    text-align: center;
-}
