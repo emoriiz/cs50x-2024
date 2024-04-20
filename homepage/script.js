@@ -1,5 +1,5 @@
 
-// Funktion zum Umschalten des Modus und Speichern im Local Storage
+<!-- Function for switching the mode and saving in local storage -->
 function toggleDarkMode() {
 var body = document.body;
 body.classList.toggle("dark-mode");
@@ -13,7 +13,7 @@ if (body.classList.contains("dark-mode")) {
 }
 }
 
-// Beim Laden der Seite überprüfen, ob ein Modus im Local Storage gespeichert ist
+<!--  -->
 window.onload = function() {
 var mode = localStorage.getItem("mode");
 if (mode === "dark") {
