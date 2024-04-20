@@ -20,13 +20,19 @@
 
 
         <div class="buttonDarkMode">
-            <button onclick="toggleDarkMode()">Dark Mode</button>
+            <button id="modeButton" onclick="toggleDarkMode()">Dark Mode</button>
           </div>
 
           <script>
             function toggleDarkMode() {
-              var body = document.body;
-              body.classList.toggle("dark-mode");
+            var body = document.body;
+            body.classList.toggle("dark-mode");
+            var modeButton = document.getElementById("modeButton");
+            if (body.classList.contains("dark-mode")) {
+                modeButton.textContent = "Light Mode";
+            } else {
+                modeButton.textContent = "Dark Mode";
+            }
             }
           </script>
 
