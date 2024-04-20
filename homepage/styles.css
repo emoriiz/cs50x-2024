@@ -38,7 +38,7 @@ body {
 .playlist {
     border-radius: 12px;
     width: 95%;
-    height: 500px;
+    height: 420px;
     frameBorder: 0;
     allowfullscreen: 1;
     allow: autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture;
