@@ -42,7 +42,6 @@ body {
     frameBorder: 0;
     allowfullscreen: 1;
     allow: autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture;
-    loading: lazy;
 }
 
 footer {
