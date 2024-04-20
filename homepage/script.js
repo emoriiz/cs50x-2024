@@ -13,7 +13,7 @@ if (body.classList.contains("dark-mode")) {
 }
 }
 
-<!--  -->
+<!-- When loading the page, check if a mode is saved in local storage -->
 window.onload = function() {
 var mode = localStorage.getItem("mode");
 if (mode === "dark") {
