@@ -3,6 +3,12 @@ nav {
     justify-content: center;
     align-items: center;
     position: middle;
+    margin-bottom: 20px;
+}
+
+p {
+    margin-top: 20px;
+    margin-bottom: 30px;
 }
 
 nav a {
