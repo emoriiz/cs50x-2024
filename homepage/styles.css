@@ -3,15 +3,15 @@ nav {
     justify-content: center;
     align-items: center;
     position: middle;
-  }
+}
 
-  nav a {
-    margin: 0 10px; /* Abstand zwischen den Verweisen anpassen */
-  }
+nav a {
+margin: 0 10px;
+}
 
-  .buttonDarkMode {
-    margin-left: 20px; /* Abstand zwischen den Verweisen und dem Dark Mode Button anpassen */
-  }
+.buttonDarkMode {
+margin-left: 20px;
+}
 
 body {
     text-align: center;
