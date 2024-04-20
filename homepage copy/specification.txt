@@ -1,0 +1,9 @@
+HTML tags:
+    link, script, header, h1, nav, a, div, main, h3, footer, ...
+
+CSS properties:
+    margin, text-align, position, color, width, height, ...
+
+I used javascript to add a darkmode button and switch the website between darkmode and lightmode. In addition, when switching between pages, the mode is saved and kept as darkmode or lightmode.
+
+

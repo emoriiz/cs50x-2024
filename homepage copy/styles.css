@@ -1,0 +1,53 @@
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: middle;
+    margin-bottom: 20px;
+}
+
+p {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+nav a {
+margin: 0 10px;
+}
+
+.buttonDarkMode {
+margin-left: 20px;
+}
+
+body {
+    text-align: center;
+    margin: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dark-mode {
+    background-color: #333;
+    color: #fff;
+}
+
+.playlist {
+    border-radius: 12px;
+    width: 95%;
+    height: 420px;
+    frameBorder: 0;
+    allowfullscreen: 1;
+    allow: autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture;
+}
+
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+}
