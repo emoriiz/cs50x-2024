@@ -31,8 +31,8 @@ def index():
         return redirect("/")
 
     else:
-
         # TODO: Display the entries in the database on index.html
+        birthdays = db.execute()
 
         return render_template("index.html")
 
