@@ -30,7 +30,9 @@
                     <tbody>
                         <!-- TODO: Loop through the database entries to display them in this table -->
                         {% for birthday in birthdays %}
-                        
+                            <th>{{birthday["name"]}}</th>
+                            <th></th>
+                        {% endfor %}
                     </tbody>
                 </table>
             </div>
