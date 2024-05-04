@@ -137,11 +137,11 @@ def register():
             return apology("password not equal", 403)
 
         # database query for the entered username
-        db_user = db.execute("SELECT * FROM users WHERE username = ?", request.form.get("username"))
+        db_username = db.execute("SELECT username FROM users WHERE username = ?", request.form.get("username"))
 
         # run through all entries in db_user
-        for user in db_user:
-            username = user['username']
+        for user in db_username:
+            username = user["username"]
 
             # if username is in db_username, then it is already registered and cannot be registered again
             if username == request.form.get("username"):
@@ -151,8 +151,7 @@ def register():
         db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get("username"), generate_password_hash(request.form.get("password")))
 
         # after registration log the user in
-        # Remember which user has logged in
-        session["user_id"] = db_user[0]["id"]
+        session["user_id"] = db.execute("SELECT id FROM users WHERE username = ?", request.form.get("username"))
 
         # Redirect user to home page
         return redirect("/")
