@@ -116,7 +116,7 @@ def register():
         return render_template("register.html")
     if request.method == "POST":
         if request.form.get("username") != request.form.get("check_username"):
-            return apology("TODO")
+            return apology("password not equal", 187)
 
 
 @app.route("/sell", methods=["GET", "POST"])
