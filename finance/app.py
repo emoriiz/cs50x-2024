@@ -134,7 +134,7 @@ def register():
         db_username = db.execute("SELECT * FROM users WHERE username = ?", request.form.get("username"))
 
         if db_username == request.form.get("username"):
-            return apology("", 403)
+            return apology("username already taken", 403)
 
         return apology("registrieren", 403)
 
