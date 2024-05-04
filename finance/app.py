@@ -117,7 +117,7 @@ def register():
     if request.method == "POST":
 
 
-        if request.form.get("passwort") != request.form.get("check_passwort"):
+        if request.form.get("passwort") != request.form.get("checkPasswort"):
             return apology("password not equal", 403)
         return apology("equal", 403)
 
