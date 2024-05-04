@@ -132,12 +132,16 @@ def register():
             return apology("password not equal", 403)
 
         db_username = db.execute("SELECT username FROM users WHERE username = ?", request.form.get("username"))
-        db_username = db_username[0]['username']
-        print(db_username)
 
-        if db_username == request.form.get("username"):
-            return apology("user already registered", 403)
+        # Durchlaufe alle Einträge in db_usernames
+        for row in db_username:
+            checked_username = row['username']
 
+            if checked_username == request.form.get("username"):
+                return apology("username already taken", 403)
+
+        print(checked_username)
+        
         db.execute("INSERT INTO users (username, hash) VALUES (?, 1234)", request.form.get("username"))
 
         return apology("registrieren", 403)
