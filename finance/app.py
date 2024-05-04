@@ -151,19 +151,14 @@ def register():
         db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get("username"), generate_password_hash(request.form.get("password")))
 
         # after registration log the user in
-        # Query database for username
-        rows = db.execute(
-            "SELECT * FROM users WHERE username = ?", request.form.get("username")
-        )
-
         # Ensure username exists and password is correct
         if len(db_user) != 1 or not check_password_hash(
-            rows[0]["hash"], request.form.get("password")
+            db_user[0]["hash"], request.form.get("password")
         ):
             return apology("invalid username and/or password", 403)
 
         # Remember which user has logged in
-        session["user_id"] = rows[0]["id"]
+        session["user_id"] = db_user[0]["id"]
 
         # Redirect user to home page
         return redirect("/")
