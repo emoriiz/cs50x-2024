@@ -116,10 +116,22 @@ def register():
         return render_template("register.html")
     if request.method == "POST":
 
+        if not request.form.get("username"):
+            return apology("must provide username", 403)
 
-        if request.form.get("password") != request.form.get("check_password"):
+        # Ensure password was submitted
+        elif not request.form.get("password"):
+            return apology("must provide password", 403)
+
+        # Ensure password was submitted
+        elif not request.form.get("check_password"):
+            return apology("must provide password check", 403)
+
+
+        elif request.form.get("password") != request.form.get("check_password"):
             return apology("password not equal", 403)
-        return apology("equal", 403)
+
+        return apology("registrieren", 403)
 
 
 @app.route("/sell", methods=["GET", "POST"])
