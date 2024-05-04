@@ -138,7 +138,7 @@ def register():
         if db_username == request.form.get("username"):
             return apology("user already registered", 403)
 
-        db.execute("INSERT INTO users (username, hash) VALUES (request.form.get("username"), 1234)")
+        db.execute("INSERT INTO users (username, hash) VALUES (?, 1234)", request.form.get("username"))
 
         return apology("registrieren", 403)
 
