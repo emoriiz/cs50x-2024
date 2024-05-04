@@ -109,34 +109,41 @@ def quote():
     return apology("TODO")
 
 
+# von mir angepasst
 @app.route("/register", methods=["GET", "POST"])
 def register():
     """Register user"""
+    # wenn mit get Methode aufgerufen, dann wird registrier Seite geladen
     if request.method == "GET":
         return render_template("register.html")
+
+    # wenn mit post Methode aufgerufen, dann wird die registrierung gestartet
     if request.method == "POST":
 
+        # ist username eingegeben
         if not request.form.get("username"):
             return apology("must provide username", 403)
 
-        # Ensure password was submitted
+        # ist passwort eingegeben
         elif not request.form.get("password"):
             return apology("must provide password", 403)
 
-        # Ensure password was submitted
+        # ist passwort ein zweites mal eingegeben
         elif not request.form.get("check_password"):
             return apology("must provide password check", 403)
 
-
+        # geprüft ob passwort beide passwörter gleich eingeben wurden
         elif request.form.get("password") != request.form.get("check_password"):
             return apology("password not equal", 403)
 
+        # Datenbankabfrage nach dem eingegebenen username
         db_username = db.execute("SELECT username FROM users WHERE username = ?", request.form.get("username"))
 
-        # Durchlaufe alle Einträge in db_usernames
+        # durchlaufe alle Einträge in db_usernames
         for row in db_username:
             checked_username = row['username']
 
+            # wenn username in db_username, dann ist er bereits registriert und kann nicht erneut registriert werden
             if checked_username == request.form.get("username"):
                 return apology("username already taken", 403)
 
