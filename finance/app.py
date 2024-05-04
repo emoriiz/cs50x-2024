@@ -114,6 +114,9 @@ def register():
     """Register user"""
     if request.method == "GET":
         return render_template("register.html")
+    if request.method == "POST":
+        if request.form.get("username") != request.form.get("check_username"):
+            return apology("TODO")
 
 
 @app.route("/sell", methods=["GET", "POST"])
