@@ -147,6 +147,7 @@ def register():
             if checked_username == request.form.get("username"):
                 return apology("username already taken", 403)
 
+        # wenn vorher nicht returned wurde, wird hier der Benutzer mit einem gehashten Passwort in der Datenbank hinzugefügt
         db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get("username"), generate_password_hash(request.form.get("password")))
 
         return apology("registrieren", 403)
