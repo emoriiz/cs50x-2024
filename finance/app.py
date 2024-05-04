@@ -131,7 +131,10 @@ def register():
         elif request.form.get("password") != request.form.get("check_password"):
             return apology("password not equal", 403)
 
-        db.execute("SELECT * FROM users")
+        db_username = db.execute("SELECT * FROM users WHERE username = ?", request.form.get("username"))
+
+        if db_username == request.form.get("username"):
+            return apology("", 403)
 
         return apology("registrieren", 403)
 
