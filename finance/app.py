@@ -140,8 +140,11 @@ def register():
             if checked_username == request.form.get("username"):
                 return apology("username already taken", 403)
 
+        testhash = generate_password_hash(request.form.get("password"), n, 16)
 
-        db.execute("INSERT INTO users (username, hash) VALUES (?, 1234)", request.form.get("username"))
+        print(testhash)
+
+        db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get("username"), testhash)
 
         return apology("registrieren", 403)
 
