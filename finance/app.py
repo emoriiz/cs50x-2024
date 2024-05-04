@@ -140,7 +140,7 @@ def register():
             if checked_username == request.form.get("username"):
                 return apology("username already taken", 403)
 
-        testhash = generate_password_hash(request.form.get("password"), "n", 16)
+        testhash = generate_password_hash(request.form.get("password"))
 
         print(testhash)
 
