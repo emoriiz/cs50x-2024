@@ -117,37 +117,37 @@ def register():
     if request.method == "GET":
         return render_template("register.html")
 
-    # wenn mit post Methode aufgerufen, dann wird die registrierung gestartet
+    # if called with post method, then the registration is started
     if request.method == "POST":
 
-        # ist username eingegeben
+        # is username entered
         if not request.form.get("username"):
             return apology("must provide username", 403)
 
-        # ist passwort eingegeben
+        # password is entered
         elif not request.form.get("password"):
             return apology("must provide password", 403)
 
-        # ist passwort ein zweites mal eingegeben
+        # is password entered a second time
         elif not request.form.get("check_password"):
             return apology("must provide password check", 403)
 
-        # geprüft ob passwort beide passwörter gleich eingeben wurden
+        # checked whether both passwords were entered in the same way
         elif request.form.get("password") != request.form.get("check_password"):
             return apology("password not equal", 403)
 
-        # Datenbankabfrage nach dem eingegebenen username
+        # database query for the entered username
         db_username = db.execute("SELECT username FROM users WHERE username = ?", request.form.get("username"))
 
-        # durchlaufe alle Einträge in db_usernames
+        # run through all entries in db_usernames
         for row in db_username:
             checked_username = row['username']
 
-            # wenn username in db_username, dann ist er bereits registriert und kann nicht erneut registriert werden
+            # if username is in db_username, then it is already registered and cannot be registered again
             if checked_username == request.form.get("username"):
                 return apology("username already taken", 403)
 
-        # wenn vorher nicht returned wurde, wird hier der Benutzer mit einem gehashten Passwort in der Datenbank hinzugefügt
+        # if not previously returned, the user is added to the database here with a hashed password
         db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get("username"), generate_password_hash(request.form.get("password")))
 
         # redirect to login page
