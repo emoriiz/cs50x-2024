@@ -137,7 +137,7 @@ def register():
             return apology("password not equal", 403)
 
         # database query for the entered username
-        db_username = db.execute("SELECT username FROM users WHERE username = ?", request.form.get("username"))
+        db_username = db.execute("SELECT * FROM users WHERE username = ?", request.form.get("username"))
 
         # run through all entries in db_usernames
         for row in db_username:
