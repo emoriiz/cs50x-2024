@@ -113,7 +113,7 @@ def quote():
 def register():
     """Register user"""
     if request.method == "GET":
-    return render_template("register.html")
+        return render_template("register.html")
 
 
 @app.route("/sell", methods=["GET", "POST"])
