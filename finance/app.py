@@ -150,7 +150,7 @@ def register():
         # wenn vorher nicht returned wurde, wird hier der Benutzer mit einem gehashten Passwort in der Datenbank hinzugefügt
         db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get("username"), generate_password_hash(request.form.get("password")))
 
-        return apology("registrieren", 403)
+        return redirect("/login")
 
 
 
