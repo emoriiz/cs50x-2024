@@ -109,11 +109,11 @@ def quote():
     return apology("TODO")
 
 
-# von mir angepasst
+# customized by me
 @app.route("/register", methods=["GET", "POST"])
 def register():
     """Register user"""
-    # wenn mit get Methode aufgerufen, dann wird registrier Seite geladen
+    # if called with get method, then register page is loaded
     if request.method == "GET":
         return render_template("register.html")
 
@@ -150,6 +150,7 @@ def register():
         # wenn vorher nicht returned wurde, wird hier der Benutzer mit einem gehashten Passwort in der Datenbank hinzugefügt
         db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get("username"), generate_password_hash(request.form.get("password")))
 
+        # redirect to login page
         return redirect("/login")
 
 
