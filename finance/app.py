@@ -131,10 +131,12 @@ def register():
         elif request.form.get("password") != request.form.get("check_password"):
             return apology("password not equal", 403)
 
+        db.execute("SELECT * FROM users")
+
         return apology("registrieren", 403)
 
 
-    
+
 
     # generate_password_hash
 
