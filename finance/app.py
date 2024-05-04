@@ -134,6 +134,11 @@ def register():
         return apology("registrieren", 403)
 
 
+    
+
+    # generate_password_hash
+
+
 @app.route("/sell", methods=["GET", "POST"])
 @login_required
 def sell():
