@@ -106,7 +106,9 @@ def logout():
 @login_required
 def quote():
     """Get stock quote."""
-    return apology("TODO")
+    if request.method == "GET":
+        return redirect("/quote")
+
 
 
 # customized by me
