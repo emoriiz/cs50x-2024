@@ -111,6 +111,7 @@ def quote():
 
     if request.method == "POST":
         lookup(request.form.get("quote"))
+        if 
         return render_template("quoted.html")
 
 
