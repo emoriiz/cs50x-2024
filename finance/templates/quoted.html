@@ -5,5 +5,30 @@
 {% endblock %}
 
 {% block main %}
-    test
+<div class="container mt-5">
+    <h1>Stock Quote</h1>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Hier wird das Ergebnis der lookup-Funktion eingefügt -->
+                {% if result %}
+                    <tr>
+                        <td>{{ result.symbol }}</td>
+                        <td>{{ result.price }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="2">No stock found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}
