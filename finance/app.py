@@ -111,7 +111,7 @@ def quote():
 
     if request.method == "POST":
         result = lookup(request.form.get("quote"))
-        if result == NONE:
+        if result == None:
             return apology("No stock found")
 
         return render_template("quoted.html")
