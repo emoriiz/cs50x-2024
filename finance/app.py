@@ -106,15 +106,14 @@ def logout():
 @login_required
 def quote():
     """Get stock quote."""
+    # render template with search form
     if request.method == "GET":
         return render_template("quote.html")
 
+    # 
     if request.method == "POST":
         result = lookup(request.form.get("quote"))
-        if result == None:
-            return apology("No stock found")
-
-        return render_template("quoted.html")
+        return render_template("quoted.html", result=result)
 
 
 
