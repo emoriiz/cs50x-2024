@@ -110,7 +110,7 @@ def quote():
     if request.method == "GET":
         return render_template("quote.html")
 
-    # 
+    # give the result of the lookup funktion to the html template
     if request.method == "POST":
         result = lookup(request.form.get("quote"))
         return render_template("quoted.html", result=result)
