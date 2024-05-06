@@ -50,7 +50,9 @@ def buy():
             return apology("Stock not found")
         if request.form.get("amount_buy") < 1:
             return apology("buy at least one share")
+
         
+
 
 
 @app.route("/history")
