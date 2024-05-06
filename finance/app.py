@@ -45,7 +45,9 @@ def buy():
     if request.method == "GET":
         return render_template("buy.html")
     if request.method == "POST":
-        if request.form.get("")
+        
+        if request.form.get("amount_buy") < 1:
+            return apology("buy at least one share")
 
 
 @app.route("/history")
