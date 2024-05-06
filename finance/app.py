@@ -45,9 +45,12 @@ def buy():
     if request.method == "GET":
         return render_template("buy.html")
     if request.method == "POST":
-        
+        result = lookup(request.form.get("stock_buy"))
+        if result == None:
+            return apology("Stock not found")
         if request.form.get("amount_buy") < 1:
             return apology("buy at least one share")
+        
 
 
 @app.route("/history")
