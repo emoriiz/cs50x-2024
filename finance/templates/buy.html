@@ -7,10 +7,10 @@
 {% block main %}
     <form action="/buy" method="post">
         <div class="mb-3">
-            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="quote" placeholder="Name of stock" type="text">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="stock_buy" placeholder="Name of stock" type="text">
         </div>
         <div class="mb-3">
-            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="quote" placeholder="Name of stock" type="number">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="amount_buy" placeholder="Amount of shares" type="number">
         </div>
         <button class="btn btn-primary" type="submit">Buy</button>
     </form>
