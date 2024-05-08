@@ -45,9 +45,11 @@ def buy():
     if request.method == "GET":
         return render_template("buy.html")
     if request.method == "POST":
+        # api request in the lookup funktion
         result = lookup(request.form.get("stock_buy"))
         if result == None:
             return apology("Stock not found")
+        # if there ist no input or the input is 
         if not request.form.get("amount_buy") or int(request.form.get("amount_buy")) < 1:
             return apology("buy at least one share")
 
