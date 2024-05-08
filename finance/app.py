@@ -66,9 +66,11 @@ def buy():
             return apology("not enough money on your account")
 
         request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], request.form.get("stock_buy"))
-        request_portfolio = request_portfolio[0]['amount']
-
-        print(request_portfolio)
+        if request_portfolio:
+            request_portfolio = request_portfolio[0]['amount']
+            print(request_portfolio)
+        else:
+            return apology("fehler")
 
 
         return apology("ende")
