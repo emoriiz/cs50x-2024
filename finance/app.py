@@ -65,7 +65,7 @@ def buy():
 
         print(user_cash)
 
-        if (stock_price * stock_symbol) > user_cash:
+        if (stock_price * int(request.form.get("amount_buy"))) > user_cash:
             return apology("not enough money on your account")
 
 
