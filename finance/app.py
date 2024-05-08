@@ -65,14 +65,14 @@ def buy():
         if (buy_price) > user_cash:
             return apology("not enough money on your account")
 
-        request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], request.form.get("stock_buy"))
+        request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
         if request_portfolio:
             user_amount = request_portfolio[0]['amount']
             print(request_portfolio)
             user_new_cash = user_cash - buy_price
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
             user_new_amount = user_amount + int(request.form.get("amount_buy"))
-            db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], request.form.get("stock_buy"))
+            db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
         else:
             return apology("lege neue zeile an")
 
