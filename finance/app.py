@@ -52,7 +52,11 @@ def buy():
             return apology("buy at least one share")
 
 
-        print(result)
+        stock_price = result[0]['price']
+        stock_symbol = result[0]['symbol']
+
+        print(stock_price)
+        print(stock_symbol)
 
         user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
         user_cash = user_cash[0]['cash']
