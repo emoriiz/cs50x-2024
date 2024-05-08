@@ -52,7 +52,9 @@ def buy():
             return apology("buy at least one share")
 
 
-
+# checken ob die aktie schon gekauft wurde
+# checken ob der betrag auf dem konto reicht
+# 
 
 
 
