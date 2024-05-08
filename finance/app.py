@@ -53,7 +53,7 @@ def buy():
 
 
         stock_price = result[0]['price']
-        stock_symbol = result[0]['symbol']
+
 
         print(stock_price)
         print(stock_symbol)
