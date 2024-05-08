@@ -55,23 +55,21 @@ def buy():
 
         stock_symbol = result["symbol"]
 
-        print(stock_symbol)
 
         user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
         user_cash = user_cash[0]['cash']
 
-        print(user_cash)
 
         if (buy_price) > user_cash:
             return apology("not enough money on your account")
 
+        user_new_cash = user_cash - buy_price
+        user_new_amount = user_amount + int(request.form.get("amount_buy"))
+
         request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
         if request_portfolio:
             user_amount = request_portfolio[0]['amount']
-            print(request_portfolio)
-            user_new_cash = user_cash - buy_price
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
-            user_new_amount = user_amount + int(request.form.get("amount_buy"))
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
             # Redirect user to home page
             return redirect("/")
