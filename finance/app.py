@@ -70,7 +70,7 @@ def buy():
             request_portfolio = request_portfolio[0]['amount']
             print(request_portfolio)
         else:
-            return apology("fehler")
+            return apology("lege neue zeile an")
 
 
         return apology("ende")
