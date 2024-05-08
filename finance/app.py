@@ -51,7 +51,9 @@ def buy():
         if request.form.get("amount_buy") < 1:
             return apology("buy at least one share")
 
-        
+        db.execute("")
+
+
 
 
 
