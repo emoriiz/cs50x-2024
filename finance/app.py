@@ -65,6 +65,7 @@ def buy():
         if (buy_price) > user_cash:
             return apology("not enough money on your account")
 
+        
 
 
         return apology("ende")
