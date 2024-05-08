@@ -71,7 +71,7 @@ def buy():
 
         # request the amount of stocks from this typ
         request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
-        # if the user allready have some shares from this stock in hi portfolio, just update the databases
+        # if the user allready have some shares from this stock in his portfolio, just update the databases
         if request_portfolio:
             user_amount = request_portfolio[0]['amount']
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
