@@ -51,13 +51,10 @@ def buy():
         if not request.form.get("amount_buy") or int(request.form.get("amount_buy")) < 1:
             return apology("buy at least one share")
 
+        buy_price = result["price"] * int(request.form.get("amount_buy"))
 
-
-        stock_price = result["price"]
         stock_symbol = result["symbol"]
 
-
-        print(stock_price)
         print(stock_symbol)
 
         user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
@@ -65,7 +62,7 @@ def buy():
 
         print(user_cash)
 
-        if (stock_price * int(request.form.get("amount_buy"))) > user_cash:
+        if (buy_price) > user_cash:
             return apology("not enough money on your account")
 
 
