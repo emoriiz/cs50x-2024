@@ -75,7 +75,7 @@ def buy():
             # Redirect user to home page
             return redirect("/")
         else:
-            db.execute("")
+            db.execute("INSERT INTO portfolio () VALUES")
             return apology("lege neue zeile an")
 
 
