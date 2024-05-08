@@ -62,7 +62,7 @@ def buy():
 def history():
     """Show history of transactions"""
 
-    menge = db.execute("SELECT amount FROM portfolio WHERE user_id = ?", "user_id")
+    menge = db.execute("SELECT amount FROM portfolio WHERE user_id = ?", session["user_id"])
 
     print(menge)
 
