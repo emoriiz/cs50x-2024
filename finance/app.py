@@ -51,7 +51,7 @@ def buy():
         if request.form.get("amount_buy") < 1:
             return apology("buy at least one share")
 
-        db.execute("")
+
 
 
 
@@ -61,6 +61,10 @@ def buy():
 @login_required
 def history():
     """Show history of transactions"""
+
+    db.execute("SELECT ")
+
+
     return apology("TODO")
 
 
