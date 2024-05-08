@@ -51,6 +51,9 @@ def buy():
         if request.form.get("amount_buy") < 1:
             return apology("buy at least one share")
 
+        user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
+        user_cash = user_cash[0]['cash']
+
 
 # checken ob die aktie schon gekauft wurde
 # checken ob der betrag auf dem konto reicht
@@ -64,10 +67,10 @@ def buy():
 def history():
     """Show history of transactions"""
 
-    geld = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
-    geld = geld[0]['cash']
+    user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
+    user_cash = user_cash[0]['cash']
 
-    print(geld)
+    print(user_cash)
 
     menge = db.execute("SELECT amount FROM portfolio WHERE user_id = ?", session["user_id"])
     menge = menge[0]['amount']
