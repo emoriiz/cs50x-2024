@@ -65,7 +65,7 @@ def buy():
         if (buy_price) > user_cash:
             return apology("not enough money on your account")
 
-        
+        request portfolio = 
 
 
         return apology("ende")
