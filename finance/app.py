@@ -61,9 +61,12 @@ def buy():
         print(stock_symbol)
 
         user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
-        user_cash = user_cash['cash']
+        user_cash = user_cash[0]['cash']
 
         print(user_cash)
+
+        if (stock_price * stock_symbol) > user_cash:
+            return apology("not enough money on your account")
 
 
 
