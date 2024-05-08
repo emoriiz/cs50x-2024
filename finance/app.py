@@ -75,7 +75,7 @@ def buy():
             # Redirect user to home page
             return redirect("/")
         else:
-            db.execute("INSERT INTO portfolio () VALUES")
+            db.execute("INSERT INTO portfolio (user_id, symbol, amount) VALUES (?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")))
             return apology("lege neue zeile an")
 
 
