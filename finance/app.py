@@ -54,7 +54,7 @@ def buy():
 
 # checken ob die aktie schon gekauft wurde
 # checken ob der betrag auf dem konto reicht
-# 
+#
 
 
 
@@ -64,10 +64,15 @@ def buy():
 def history():
     """Show history of transactions"""
 
-    menge = db.execute("SELECT amount FROM portfolio WHERE user_id = ?", session["user_id"])
-    amount_value = menge[0]['amount']
+    geld = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
+    geld = geld[0]['cash']
 
-    print(amount_value)
+    print(geld)
+
+    menge = db.execute("SELECT amount FROM portfolio WHERE user_id = ?", session["user_id"])
+    menge = menge[0]['amount']
+
+    print(menge)
 
 
     return apology("TODO")
