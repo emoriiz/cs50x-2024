@@ -65,7 +65,7 @@ def buy():
         if (buy_price) > user_cash:
             return apology("not enough money on your account")
 
-        request portfolio = 
+        request portfolio = db.execute("SELECT ")
 
 
         return apology("ende")
