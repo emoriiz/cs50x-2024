@@ -61,7 +61,7 @@ def buy():
         print(stock_symbol)
 
         user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
-        user_cash = user_cash["cash"]
+        user_cash = user_cash.fetchone()
 
         print(cash)
 
