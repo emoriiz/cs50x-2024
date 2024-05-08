@@ -75,7 +75,7 @@ def buy():
             # Redirect user to home page
             return redirect("/")
         else:
-
+            db.execute("")
             return apology("lege neue zeile an")
 
 
