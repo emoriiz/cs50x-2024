@@ -50,6 +50,7 @@ def buy():
             return apology("Stock not found")
         if request.form.get("amount_buy") < 1:
             return apology("buy at least one share")
+        print(result)
 
         user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
         user_cash = user_cash[0]['cash']
