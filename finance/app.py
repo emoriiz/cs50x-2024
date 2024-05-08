@@ -48,7 +48,7 @@ def buy():
         result = lookup(request.form.get("stock_buy"))
         if result == None:
             return apology("Stock not found")
-        if int(request.form.get("amount_buy")) < 1:
+        if int(request.form.get("amount_buy")) < 1 or not request.form.get("amount_buy"):
             return apology("buy at least one share")
 
 
