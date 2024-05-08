@@ -79,7 +79,7 @@ def buy():
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
             # Redirect user to home page
             return redirect("/")
-        # if the user doesnt have this stock in there portfolio, insert a new line in the database
+        # if the user does not have this share in their portfolio, add a new line to the database
         else:
             db.execute("INSERT INTO portfolio (user_id, symbol, amount) VALUES (?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")))
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
