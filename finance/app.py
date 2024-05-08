@@ -69,7 +69,8 @@ def buy():
         if request_portfolio:
             request_portfolio = request_portfolio[0]['amount']
             print(request_portfolio)
-            
+            user_new_cash = user_cash - buy_price
+            db.execute("UPDATE cash SET = user_new_cash WHERE id = ?", session["user_id"])
         else:
             return apology("lege neue zeile an")
 
