@@ -80,15 +80,6 @@ def buy():
             return redirect("/")
 
 
-        return apology("ende")
-
-# checken ob die aktie schon gekauft wurde
-# checken ob der betrag auf dem konto reicht
-#
-
-
-
-
 @app.route("/history")
 @login_required
 def history():
