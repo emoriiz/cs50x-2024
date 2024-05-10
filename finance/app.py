@@ -212,7 +212,6 @@ def register():
 @login_required
 def sell():
     """Sell shares of stock"""
-
     if request.method == "GET":
         return render_template("sell.html")
     if request.method == "POST":
@@ -249,7 +248,7 @@ def sell():
             user_new_cash = user_cash + sell_price
 
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
-            user_new_amount = user_amount - int(request.form.get("amount_buy"))
+            user_new_amount = user_amount - int(request.form.get("amount_sell"))
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
             # Redirect user to home page
             return redirect("/")
