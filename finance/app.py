@@ -36,7 +36,8 @@ def after_request(response):
 def index():
     """Show portfolio of stocks"""
 
-    result = lookup(request.form.get("quote"))
+    result_users = lookup(request.form.get("quote"))
+    result_portfolio = 
 
     return render_template("index.html", result=result)
 
