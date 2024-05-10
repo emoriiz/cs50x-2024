@@ -36,7 +36,7 @@ def after_request(response):
 def index():
     """Show portfolio of stocks"""
 
-    result_users = lookup(request.form.get("quote"))
+    result_users = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])
     result_portfolio =
 
     return render_template("index.html", result_users=result_users, result_portfolio=result_portfolio)
