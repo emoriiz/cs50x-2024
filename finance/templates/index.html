@@ -5,38 +5,6 @@
 {% endblock %}
 
 {% block main %}
-<div>Hallo <span>{{ result_users['username'].capitalize() }}</span></div>
-<div>You Have <span>{{ '{:,.2f}'.format(result_users['cash']) }}</span> USD on cash on your Account</div>
-
-<div class="container mt-5">
-    <h1>Your Stocks</h1>
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Company Name</th>
-                    <th>Stock Symbol</th>
-                    <th>Number of Stocks</th>
-                    <th>Current Price</th>
-                    <th>Total Value</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for stock_info in stocks_info %}
-                    <tr>
-                        <td>{{ stock_info['companyName'] }}</td>
-                        <td>{{ stock_info['symbol'] }}</td>
-                        <td>{{ stock_info['amount'] }}</td>
-                        <td>{{ '{:,.2f}'.format(stock_info['latestPrice']) }}</td>
-                        <td>{{ '{:,.2f}'.format(stock_info['totalValue']) }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<div>Total Portfolio Value: <span>{{ '{:,.2f}'.format(portfolio_value + result_users['cash']) }}</span> USD</div>
-
+    test
 {% endblock %}
 
