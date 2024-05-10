@@ -241,9 +241,7 @@ def sell():
             return redirect("/")
         # if the user does not have this share in their portfolio, add a new line to the database
         else:
-            db.execute("INSERT INTO portfolio (user_id, symbol, amount) VALUES (?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")))
-            db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
-            return redirect("/")
+            return apology("you dont have t")
 
 
 
@@ -259,9 +257,6 @@ def sell():
         user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
         user_cash = user_cash[0]['cash']
 
-        # check if the user have enough money on there account
-        if (buy_price) > user_cash:
-            return apology("not enough money on your account")
 
         # calculate the users new cash
         user_new_cash = user_cash - buy_price
