@@ -37,9 +37,9 @@ def index():
     """Show portfolio of stocks"""
 
     result_users = lookup(request.form.get("quote"))
-    result_portfolio = 
+    result_portfolio =
 
-    return render_template("index.html", result=result)
+    return render_template("index.html", result_users=result_users, result_portfolio=result_portfolio)
 
 
 @app.route("/buy", methods=["GET", "POST"])
