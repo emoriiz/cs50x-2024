@@ -35,7 +35,10 @@ def after_request(response):
 @login_required
 def index():
     """Show portfolio of stocks"""
-    return render_template("index.html")
+
+    result = lookup(request.form.get("quote"))
+
+    return render_template("index.html", result=result)
 
 
 @app.route("/buy", methods=["GET", "POST"])
