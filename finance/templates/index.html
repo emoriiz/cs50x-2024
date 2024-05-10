@@ -6,7 +6,7 @@
 
 {% block main %}
 <div class="container mt-5">
-    <div>Hallo <span>{{ result_users.username }}</span></div>
+    <div>Hallo <span>{{ result_users[0]['username'] }}</span></div>
     <div></div>
 </div>
 
@@ -17,18 +17,20 @@
             <thead>
                 <tr>
                     <th>Symbol</th>
-                    <th>Price</th>
+                    <th>Amount</th>
                 </tr>
             </thead>
             <tbody>
                 {% if result_portfolio %}
-                    <tr>
-                        <td>{{ result_portfolio.symbol }}</td>
-                        <td>{{ result_portfolio.amount }}</td>
-                    </tr>
+                    {% for stock in result_portfolio %}
+                        <tr>
+                            <td>{{ stock['symbol'] }}</td>
+                            <td>{{ stock['amount'] }}</td>
+                        </tr>
+                    {% endfor %}
                 {% else %}
                     <tr>
-                        <td colspan="2">No stock found</td>
+                        <td colspan="2">No stocks found</td>
                     </tr>
                 {% endif %}
             </tbody>
