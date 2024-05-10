@@ -6,6 +6,11 @@
 
 {% block main %}
 <div class="container mt-5">
+    <div>Hallo <span>{{ result_users.username }}</span></div>
+    <div></div>
+</div>
+
+<div class="container mt-5">
     <h1>Your Stocks</h1>
     <div class="table-responsive">
         <table class="table table-striped">
@@ -16,10 +21,10 @@
                 </tr>
             </thead>
             <tbody>
-                {% if result %}
+                {% if result_portfolio %}
                     <tr>
-                        <td>{{ result.symbol }}</td>
-                        <td>{{ result.price }}</td>
+                        <td>{{ result_portfolio.symbol }}</td>
+                        <td>{{ result_portfolio.amount }}</td>
                     </tr>
                 {% else %}
                     <tr>
