@@ -45,16 +45,17 @@ def index():
     # Liste zum Speichern der Aktieninformationen
     stocks_info = []
 
-    # API-Daten für jede Aktie im Portfolio abrufen und zur Liste hinzufügen
+    # Aktieninformationen für jede Aktie im Portfolio abrufen und zur Liste hinzufügen
     for stock in result_portfolio:
-        api_data = get_api_data(stock['symbol'])  # Hier müssen Sie die Funktion `get_api_data` entsprechend implementieren
-        if api_data:
+        symbol = stock['symbol']
+        stock_data = lookup(symbol)
+        if stock_data:
             stock_info = {
-                'companyName': api_data['companyName'],
-                'symbol': stock['symbol'],
+                'companyName': symbol,
+                'symbol': symbol,
                 'amount': stock['amount'],
-                'latestPrice': api_data['latestPrice'],
-                'totalValue': stock['amount'] * api_data['latestPrice']
+                'latestPrice': stock_data['price'],
+                'totalValue': stock['amount'] * stock_data['price']
             }
             stocks_info.append(stock_info)
 
