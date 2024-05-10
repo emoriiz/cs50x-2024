@@ -224,10 +224,15 @@ def sell():
         if not request.form.get("amount_sell") or int(request.form.get("amount_sell")) < 1:
             return apology("sell at least one share")
 
+        # get the symbol in upper letters
+        stock_symbol = result["symbol"]
+
+
         # request the amount of stocks from this typ
         request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
         # if the user allready have some shares from this stock in his portfolio, just update the databases
         if request_portfolio:
+            # if the user have stocks of this typ
             user_amount = request_portfolio[0]['amount']
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
             user_new_amount = user_amount + int(request.form.get("amount_buy"))
@@ -248,8 +253,7 @@ def sell():
         # calculate the buying price
         buy_price = result["price"] * int(request.form.get("amount_buy"))
 
-        # get the symbol in upper letters
-        stock_symbol = result["symbol"]
+
 
         # request the users cash
         user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
