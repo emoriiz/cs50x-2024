@@ -222,11 +222,8 @@ def sell():
         # if there is no input or the input is less than 1 return an error
         if not request.form.get("amount_sell") or int(request.form.get("amount_sell")) < 1:
             return apology("sell at least one share")
-
         # get the symbol in upper letters
         stock_symbol = result["symbol"]
-
-
         # request the amount of stocks from this typ
         request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
         # if the user allready have some shares from this stock in his portfolio, just update the databases
@@ -236,32 +233,24 @@ def sell():
             # check if the user have enougt shares to sell
             if (user_amount < int(request.form.get("amount_sell"))):
                 return apology("you dont have this amount of stocks of this typ")
-
             # calculate the sell price
             sell_price = result["price"] * int(request.form.get("amount_sell"))
-
             # request the users cash
             user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
             user_cash = user_cash[0]['cash']
-
             # calculate the users new cash
             user_new_cash = user_cash + sell_price
-
+            # update the users cash
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
+            # calculate the new amount of stocks
             user_new_amount = user_amount - int(request.form.get("amount_sell"))
+            # update the amount of stock of the user
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
-
+            # if the user selled all stocks of a typ, delete the row in portfolio
             if user_new_amount == 0:
                 db.execute("DELETE FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
-
             # Redirect user to home page
             return redirect("/")
         # if the user does not have this share in their portfolio, add a new line to the database
         else:
             return apology("you dont have this stock")
-
-
-
-
-
-    return apology("TODO")
