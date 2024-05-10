@@ -51,7 +51,6 @@ def index():
         stock_data = lookup(symbol)
         if stock_data:
             stock_info = {
-                'companyName': stock_data['companyName'],
                 'symbol': symbol,
                 'amount': stock['amount'],
                 'latestPrice': stock_data['price'],
