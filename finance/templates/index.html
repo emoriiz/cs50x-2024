@@ -6,7 +6,8 @@
 
 {% block main %}
     <div>Hallo <span>{{ result_users['username'].capitalize() }}</span></div>
-    <div>You Have <span>{{ '{:,.2f}'.format(result_users['cash']) }}</span> USD on cash on your Account</div>
+    <div>Total Cash: <span>{{ '{:,.2f}'.format(result_users['cash']) }}</span> USD</div>
+    <div>Total Portfolio Value: <span>{{ '{:,.2f}'.format(portfolio_value + result_users['cash']) }}</span> USD</div>
 
     <div class="container mt-5">
         <h1>Your Stocks</h1>
@@ -36,6 +37,5 @@
         </div>
     </div>
 
-    <div>Total Portfolio Value: <span>{{ '{:,.2f}'.format(portfolio_value + result_users['cash']) }}</span> USD</div>
 {% endblock %}
 
