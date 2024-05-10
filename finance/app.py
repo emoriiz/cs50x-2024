@@ -252,7 +252,7 @@ def sell():
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
 
             if user_new_amount == 0:
-                db.execute("DELETE FROM portfolio WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
+                db.execute("DELETE FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
 
             # Redirect user to home page
             return redirect("/")
