@@ -235,14 +235,21 @@ def sell():
             # if the user have stocks of this typ
             user_amount = request_portfolio[0]['amount']
             # check if the user have enougt shares to sell
-            if (user_amount < int(request.form.get("amount_sell")))
+            if (user_amount < int(request.form.get("amount_sell"))):
                 return apology("you dont have this amount of stocks of this typ")
 
             # calculate the sell price
             sell_price = result["price"] * int(request.form.get("amount_sell"))
 
+            # request the users cash
+            user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
+            user_cash = user_cash[0]['cash']
+
+            # calculate the users new cash
+            user_new_cash = user_cash + sell_price
+
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
-            user_new_amount = user_amount + int(request.form.get("amount_buy"))
+            user_new_amount = user_amount - int(request.form.get("amount_buy"))
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
             # Redirect user to home page
             return redirect("/")
@@ -251,22 +258,6 @@ def sell():
             return apology("you dont have this stock")
 
 
-
-
-
-
-        # calculate the buying price
-        buy_price = result["price"] * int(request.form.get("amount_buy"))
-
-
-
-        # request the users cash
-        user_cash = db.execute("SELECT cash FROM users WHERE id = ?", session["user_id"])
-        user_cash = user_cash[0]['cash']
-
-
-        # calculate the users new cash
-        user_new_cash = user_cash - buy_price
 
 
 
