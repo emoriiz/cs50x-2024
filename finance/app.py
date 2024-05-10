@@ -234,7 +234,13 @@ def sell():
         if request_portfolio:
             # if the user have stocks of this typ
             user_amount = request_portfolio[0]['amount']
-            if
+            # check if the user have enougt shares to sell
+            if (user_amount < int(request.form.get("amount_sell")))
+                return apology("you dont have this amount of stocks of this typ")
+
+            # calculate the sell price
+            sell_price = result["price"] * int(request.form.get("amount_sell"))
+
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
             user_new_amount = user_amount + int(request.form.get("amount_buy"))
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
