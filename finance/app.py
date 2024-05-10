@@ -37,7 +37,7 @@ def index():
     """Show portfolio of stocks"""
 
     result_users = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])
-    result_portfolio =
+    result_portfolio = db.execute("SELECT * FROM portfolio WHERE user_id = ?", session["user_id"])
 
     return render_template("index.html", result_users=result_users, result_portfolio=result_portfolio)
 
