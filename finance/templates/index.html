@@ -1,3 +1,10 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
 <div>Hallo <span>{{ result_users['username'].capitalize() }}</span></div>
 <div>You Have <span>{{ '{:,.2f}'.format(result_users['cash']) }}</span> USD on cash on your Account</div>
 
@@ -30,3 +37,6 @@
 </div>
 
 <div>Total Portfolio Value: <span>{{ '{:,.2f}'.format(portfolio_value + result_users['cash']) }}</span> USD</div>
+
+{% endblock %}
+
