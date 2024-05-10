@@ -36,10 +36,32 @@ def after_request(response):
 def index():
     """Show portfolio of stocks"""
 
-    result_users = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])
+    # Abfrage des Benutzers aus der Datenbank
+    result_users = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])[0]
+
+    # Abfrage des Portfolios des Benutzers aus der Datenbank
     result_portfolio = db.execute("SELECT * FROM portfolio WHERE user_id = ?", session["user_id"])
 
-    return render_template("index.html", result_users=result_users, result_portfolio=result_portfolio)
+    # Liste zum Speichern der Aktieninformationen
+    stocks_info = []
+
+    # API-Daten für jede Aktie im Portfolio abrufen und zur Liste hinzufügen
+    for stock in result_portfolio:
+        api_data = get_api_data(stock['symbol'])  # Hier müssen Sie die Funktion `get_api_data` entsprechend implementieren
+        if api_data:
+            stock_info = {
+                'companyName': api_data['companyName'],
+                'symbol': stock['symbol'],
+                'amount': stock['amount'],
+                'latestPrice': api_data['latestPrice'],
+                'totalValue': stock['amount'] * api_data['latestPrice']
+            }
+            stocks_info.append(stock_info)
+
+    # Berechnung des Gesamtwerts des aktuellen Portfolios des Benutzers
+    portfolio_value = sum(stock_info['totalValue'] for stock_info in stocks_info)
+
+    return render_template("index.html", result_users=result_users, stocks_info=stocks_info, portfolio_value=portfolio_value)
 
 
 @app.route("/buy", methods=["GET", "POST"])
