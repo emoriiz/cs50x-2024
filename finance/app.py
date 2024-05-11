@@ -133,6 +133,16 @@ def history():
 
     # retrieve stock information for each stock in the portfolio and add it to the list
     for row in result_history:
+        history_info = {
+            'user_id': session["user_id"],
+            'action': ,
+            'symbol': ,
+            'amount': .
+            'current_price': ,
+            'total_price': ,
+            'time': 
+        }
+
         symbol = stock['symbol']
         stock_data = lookup(symbol)
         if stock_data:
