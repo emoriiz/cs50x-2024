@@ -11,20 +11,22 @@
             <table class="table table-striped">
                 <thead>
                     <tr>
+                        <th>Time</th>
+                        <th>Action</th>
                         <th>Symbol</th>
-                        <th>Price</th>
-                        <th>Symbol</th>
-                        <th>Price</th>
+                        <th>Amount</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% if history %}
-                        <tr>
-                            <td>{{ history.time }}</td>
-                            <td>{{ history.action }}</td>
-                            <td>{{ history.symbol }}</td>
-                            <td>{{ history.amount }}</td>
-                        </tr>
+                        {% for entry in history %}
+                            <tr>
+                                <td>{{ entry.time }}</td>
+                                <td>{{ entry.action }}</td>
+                                <td>{{ entry.symbol }}</td>
+                                <td>{{ entry.amount }}</td>
+                            </tr>
+                        {% endfor %}
                     {% else %}
                         <tr>
                             <td colspan="2">No history found</td>

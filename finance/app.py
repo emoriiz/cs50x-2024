@@ -126,16 +126,9 @@ def buy():
 def history():
     """Show history of transactions"""
     # query the users history from the database
-    history_info = []
-    history_info = db.execute("SELECT * FROM history WHERE user_id = ?", session["user_id"])
-
-    # list for saving the history information
-    # history_info = []
-
-    # retrieve stock information for each stock in the portfolio and add it to the list
-
-
-    return render_template("history.html", history=history_info)
+    result_history = db.execute("SELECT * FROM history WHERE user_id = ?", session["user_id"])
+    # return the template with the history
+    return render_template("history.html", history=result_history)
 
 
 @app.route("/login", methods=["GET", "POST"])
