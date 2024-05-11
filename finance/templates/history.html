@@ -27,8 +27,8 @@
                                 <td>{{ entry.action }}</td>
                                 <td>{{ entry.symbol }}</td>
                                 <td>{{ entry.amount }}</td>
-                                <td>{{ entry.current_price }}</td>
-                                <td>{{ entry.total_price }}</td>
+                                <td>{{ '{:,.2f}'.format(entry.current_price) }}</td>
+                                <td>{{ '{:,.2f}'.format(entry.total_price) }}</td>
                             </tr>
                         {% endfor %}
                     {% else %}
