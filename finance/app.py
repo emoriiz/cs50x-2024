@@ -127,7 +127,7 @@ def history():
     """Show history of transactions"""
     # query the users history from the database
     history_info = []
-    history_info = db.execute("SELECT * FROM history WHERE id = ?", session["user_id"])
+    history_info = db.execute("SELECT * FROM history WHERE user_id = ?", session["user_id"])
 
     # list for saving the history information
     # history_info = []
