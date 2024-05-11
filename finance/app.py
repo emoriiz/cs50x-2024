@@ -192,7 +192,11 @@ def quote():
 
     # give the result of the lookup funktion to the html template
     if request.method == "POST":
+        if not request.form.get("symbol"):
+            return apology("input a symbol", 400)
         result = lookup(request.form.get("symbol"))
+            if not result:
+                
         return render_template("quoted.html", result=result)
 
 
