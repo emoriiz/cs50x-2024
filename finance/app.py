@@ -263,7 +263,9 @@ def register():
 def sell():
     """Sell shares of stock"""
     if request.method == "GET":
-        return render_template("sell.html")
+        # select the shares of the user and give it to the sell page
+        portfolio = db.execute("SELECT * FROM portfolio WHERE user_id = ?", session["user_id"])
+        return render_template("sell.html", portfolio=portfolio)
     if request.method == "POST":
         # api request in the lookup funktion
         result = lookup(request.form.get("symbol"))
