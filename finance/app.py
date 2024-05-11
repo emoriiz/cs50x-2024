@@ -72,14 +72,14 @@ def buy():
         return render_template("buy.html")
     if request.method == "POST":
         # api request in the lookup funktion
-        result = lookup(request.form.get("shares"))
+        result = lookup(request.form.get("symbol"))
         if result == None:
             return apology("Stock not found")
         # if there is no input or the input is less than 1 return an error
-        if not request.form.get("amount_buy") or int(request.form.get("amount_buy")) < 1:
+        if not request.form.get("amount_buy") or int(request.form.get("shares")) < 1:
             return apology("buy at least one share")
         # calculate the buying price
-        buy_price = result["price"] * int(request.form.get("amount_buy"))
+        buy_price = result["price"] * int(request.form.get("shares"))
 
         # get the symbol in upper letters
         stock_symbol = result["symbol"]
@@ -102,22 +102,22 @@ def buy():
         if request_portfolio:
             user_amount = request_portfolio[0]['amount']
             db.execute("UPDATE users SET cash = ? WHERE id = ?", user_new_cash, session["user_id"])
-            user_new_amount = user_amount + int(request.form.get("amount_buy"))
+            user_new_amount = user_amount + int(request.form.get("shares"))
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?",
                        user_new_amount, session["user_id"], stock_symbol)
             # Insert trade in history table
             db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'buy', ?, ?, ?, ?)",
-                       session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
+                       session["user_id"], stock_symbol, int(request.form.get("shares")), result["price"], buy_price)
             # Redirect user to home page
             return redirect("/")
         # if the user does not have this share in their portfolio, add a new line to the database
         else:
             db.execute("INSERT INTO portfolio (user_id, symbol, amount) VALUES (?, ?, ?)",
-                       session["user_id"], stock_symbol, int(request.form.get("amount_buy")))
+                       session["user_id"], stock_symbol, int(request.form.get("shares")))
             db.execute("UPDATE users SET cash = ? WHERE id = ?", user_new_cash, session["user_id"])
             # Insert trade in history table
             db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'buy', ?, ?, ?, ?)",
-                       session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
+                       session["user_id"], stock_symbol, int(request.form.get("shares")), result["price"], buy_price)
             return redirect("/")
 
 
