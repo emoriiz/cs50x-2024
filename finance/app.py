@@ -75,12 +75,12 @@ def buy():
         result = lookup(request.form.get("symbol"))
         if result == None:
             return apology("Stock not found")
+        # check if the input is valid
+        if not request.form.get("shares").isdigit():
+            return apology("Number of shares must be a positive digit!")
         # if there is no input or the input is less than 1 return an error
         if not request.form.get("symbol") or int(request.form.get("shares")) < 1:
             return apology("buy at least one share")
-
-        if not shares.isdigit():
-            return apology("Number of shares must be a positive digit!")
         # calculate the buying price
         buy_price = result["price"] * int(request.form.get("shares"))
 
