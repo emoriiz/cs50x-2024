@@ -76,7 +76,7 @@ def buy():
         if result == None:
             return apology("Stock not found")
         # if there is no input or the input is less than 1 return an error
-        if not request.form.get("amount_buy") or int(request.form.get("shares")) < 1:
+        if not request.form.get("symbol") or int(request.form.get("shares")) < 1:
             return apology("buy at least one share")
         # calculate the buying price
         buy_price = result["price"] * int(request.form.get("shares"))
