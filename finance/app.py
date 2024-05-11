@@ -216,11 +216,11 @@ def register():
             return apology("must provide password", 403)
 
         # is password entered a second time
-        elif not request.form.get("confirmation_password"):
+        elif not request.form.get("confirmation"):
             return apology("must provide password confirmation", 403)
 
         # checked whether both passwords were entered in the same way
-        elif request.form.get("password") != request.form.get("confirmation_password"):
+        elif request.form.get("password") != request.form.get("confirmation"):
             return apology("password not equal", 403)
 
         # database query for the entered username
