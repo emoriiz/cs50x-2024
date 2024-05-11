@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+<div class="container mt-5">
+    <h1>History</h1>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if result %}
+                    <tr>
+                        <td>{{ result.symbol }}</td>
+                        <td>{{ result.price }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="2">No stock found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
