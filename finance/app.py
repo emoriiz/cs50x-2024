@@ -36,16 +36,16 @@ def after_request(response):
 def index():
     """Show portfolio of stocks"""
 
-    # Abfrage des Benutzers aus der Datenbank
+    # query the user from the database
     result_users = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])[0]
 
-    # Abfrage des Portfolios des Benutzers aus der Datenbank
+    # query the users portfolio from the database
     result_portfolio = db.execute("SELECT * FROM portfolio WHERE user_id = ?", session["user_id"])
 
-    # Liste zum Speichern der Aktieninformationen
+    # list for saving the share information
     stocks_info = []
 
-    # Aktieninformationen für jede Aktie im Portfolio abrufen und zur Liste hinzufügen
+    # retrieve stock information for each stock in the portfolio and add it to the list
     for stock in result_portfolio:
         symbol = stock['symbol']
         stock_data = lookup(symbol)
