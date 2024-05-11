@@ -242,7 +242,7 @@ def register():
         # after registration log the user in
         result = db.execute(
             "SELECT id FROM users WHERE username = ?", request.form.get("username"))
-        session["user_id"] = result[0]["user_id"]
+        session["user_id"] = result[0][0]
 
         # Redirect user to home page
         return redirect("/")
