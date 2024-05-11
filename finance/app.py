@@ -37,7 +37,7 @@ def index():
     """Show portfolio of stocks"""
 
     # query the user from the database
-    result_users = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])
+    result_users = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])[0]
 
     # query the users portfolio from the database
     result_portfolio = db.execute("SELECT * FROM portfolio WHERE user_id = ?", session["user_id"])
