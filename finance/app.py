@@ -121,17 +121,14 @@ def buy():
 @login_required
 def history():
     """Show history of transactions"""
-    # query the user from the database
-    result_history = db.execute("SELECT * FROM history WHERE id = ?", session["user_id"])[0]
+    # query the users history from the database
+    result_history = db.execute("SELECT * FROM history WHERE id = ?", session["user_id"])
 
-    # query the users portfolio from the database
-    result_portfolio = db.execute("SELECT * FROM portfolio WHERE user_id = ?", session["user_id"])
-
-    # list for saving the share information
-    stocks_info = []
+    # list for saving the history information
+    history_info = []
 
     # retrieve stock information for each stock in the portfolio and add it to the list
-    for stock in result_portfolio:
+    for row in result_history:
         symbol = stock['symbol']
         stock_data = lookup(symbol)
         if stock_data:
