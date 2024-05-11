@@ -58,7 +58,7 @@ def index():
             }
             stocks_info.append(stock_info)
 
-    # Berechnung des Gesamtwerts des aktuellen Portfolios des Benutzers
+    # calculation of the total value of the users current portfolio
     portfolio_value = sum(stock_info['totalValue'] for stock_info in stocks_info)
 
     return render_template("index.html", result_users=result_users, stocks_info=stocks_info, portfolio_value=portfolio_value)
