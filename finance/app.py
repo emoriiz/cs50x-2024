@@ -104,7 +104,7 @@ def buy():
             user_new_amount = user_amount + int(request.form.get("amount_buy"))
             db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
             # Insert trade in history table
-            db.execute("INSERT INTO history (user_id = ?, action = 'buy', symbol = ?, amount = ?, current_price = ?, total_price = ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
+            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'buy', ?, ?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
             # Redirect user to home page
             return redirect("/")
         # if the user does not have this share in their portfolio, add a new line to the database
@@ -112,8 +112,9 @@ def buy():
             db.execute("INSERT INTO portfolio (user_id, symbol, amount) VALUES (?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")))
             db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
             # Insert trade in history table
-            db.execute("INSERT INTO history (user_id = ?, action = 'buy', symbol = ?, amount = ?, current_price = ?, total_price = ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
+            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'buy', ?, ?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
             return redirect("/")
+
 
 
 @app.route("/history")
