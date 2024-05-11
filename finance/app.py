@@ -96,25 +96,29 @@ def buy():
         user_new_cash = user_cash - buy_price
 
         # request the amount of stocks from this typ
-        request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
+        request_portfolio = db.execute(
+            "SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
         # if the user allready have some shares from this stock in his portfolio, just update the databases
         if request_portfolio:
             user_amount = request_portfolio[0]['amount']
-            db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
+            db.execute("UPDATE users SET cash = ? WHERE id = ?", user_new_cash, session["user_id"])
             user_new_amount = user_amount + int(request.form.get("amount_buy"))
-            db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
+            db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?",
+                       user_new_amount, session["user_id"], stock_symbol)
             # Insert trade in history table
-            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'buy', ?, ?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
+            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'buy', ?, ?, ?, ?)",
+                       session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
             # Redirect user to home page
             return redirect("/")
         # if the user does not have this share in their portfolio, add a new line to the database
         else:
-            db.execute("INSERT INTO portfolio (user_id, symbol, amount) VALUES (?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")))
-            db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
+            db.execute("INSERT INTO portfolio (user_id, symbol, amount) VALUES (?, ?, ?)",
+                       session["user_id"], stock_symbol, int(request.form.get("amount_buy")))
+            db.execute("UPDATE users SET cash = ? WHERE id = ?", user_new_cash, session["user_id"])
             # Insert trade in history table
-            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'buy', ?, ?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
+            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'buy', ?, ?, ?, ?)",
+                       session["user_id"], stock_symbol, int(request.form.get("amount_buy")), result["price"], buy_price)
             return redirect("/")
-
 
 
 @app.route("/history")
@@ -143,7 +147,7 @@ def history():
     # calculation of the total value of the users current portfolio
     portfolio_value = sum(stock_info['totalValue'] for stock_info in stocks_info)
 
-    return render_template("history.html")
+    return render_template("history.html", history=history_info)
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -210,7 +214,6 @@ def quote():
         return render_template("quoted.html", result=result)
 
 
-
 # customized by me
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -239,7 +242,8 @@ def register():
             return apology("password not equal", 403)
 
         # database query for the entered username
-        db_username = db.execute("SELECT username FROM users WHERE username = ?", request.form.get("username"))
+        db_username = db.execute(
+            "SELECT username FROM users WHERE username = ?", request.form.get("username"))
 
         # run through all entries in db_user
         for user in db_username:
@@ -250,10 +254,12 @@ def register():
                 return apology("username already taken", 403)
 
         # if not previously returned, the user is added to the database here with a hashed password
-        db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get("username"), generate_password_hash(request.form.get("password")))
+        db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get(
+            "username"), generate_password_hash(request.form.get("password")))
 
         # after registration log the user in
-        session["user_id"] = db.execute("SELECT id FROM users WHERE username = ?", request.form.get("username"))
+        session["user_id"] = db.execute(
+            "SELECT id FROM users WHERE username = ?", request.form.get("username"))
 
         # Redirect user to home page
         return redirect("/")
@@ -276,7 +282,8 @@ def sell():
         # get the symbol in upper letters
         stock_symbol = result["symbol"]
         # request the amount of stocks from this typ
-        request_portfolio = db.execute("SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
+        request_portfolio = db.execute(
+            "SELECT amount FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
         # if the user allready have some shares from this stock in his portfolio, just update the databases
         if request_portfolio:
             # if the user have stocks of this typ
@@ -292,16 +299,19 @@ def sell():
             # calculate the users new cash
             user_new_cash = user_cash + sell_price
             # update the users cash
-            db.execute("UPDATE users SET cash = ? WHERE id = ?",user_new_cash ,session["user_id"])
+            db.execute("UPDATE users SET cash = ? WHERE id = ?", user_new_cash, session["user_id"])
             # calculate the new amount of stocks
             user_new_amount = user_amount - int(request.form.get("amount_sell"))
             # update the amount of stock of the user
-            db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?", user_new_amount, session["user_id"], stock_symbol)
+            db.execute("UPDATE portfolio SET amount = ? WHERE user_id = ? and symbol = ?",
+                       user_new_amount, session["user_id"], stock_symbol)
             # if the user selled all stocks of a typ, delete the row in portfolio
             if user_new_amount == 0:
-                db.execute("DELETE FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
+                db.execute("DELETE FROM portfolio WHERE user_id = ? and symbol = ?",
+                           session["user_id"], stock_symbol)
             # Insert trade in history table
-            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'sell', ?, ?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_sell")), result["price"], sell_price)
+            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'sell', ?, ?, ?, ?)",
+                       session["user_id"], stock_symbol, int(request.form.get("amount_sell")), result["price"], sell_price)
             # Redirect user to home page
             return redirect("/")
         # if the user does not have this share in their portfolio, add a new line to the database
