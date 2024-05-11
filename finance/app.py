@@ -209,19 +209,19 @@ def register():
 
         # is username entered
         if not request.form.get("username"):
-            return apology("must provide username", 403)
+            return apology("must provide username", 400)
 
         # password is entered
         elif not request.form.get("password"):
-            return apology("must provide password", 403)
+            return apology("must provide password", 400)
 
         # is password entered a second time
         elif not request.form.get("confirmation"):
-            return apology("must provide password confirmation", 403)
+            return apology("must provide password confirmation", 400)
 
         # checked whether both passwords were entered in the same way
         elif request.form.get("password") != request.form.get("confirmation"):
-            return apology("password not equal", 403)
+            return apology("password not equal", 400)
 
         # database query for the entered username
         db_username = db.execute(
@@ -233,7 +233,7 @@ def register():
 
             # if username is in db_username, then it is already registered and cannot be registered again
             if username == request.form.get("username"):
-                return apology("username already taken", 403)
+                return apology("username already taken", 400)
 
         # if not previously returned, the user is added to the database here with a hashed password
         db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", request.form.get(
