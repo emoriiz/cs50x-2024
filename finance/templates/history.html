@@ -13,17 +13,21 @@
                     <tr>
                         <th>Symbol</th>
                         <th>Price</th>
+                        <th>Symbol</th>
+                        <th>Price</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% if result %}
+                    {% if history %}
                         <tr>
-                            <td>{{ result.symbol }}</td>
-                            <td>{{ result.price }}</td>
+                            <td>{{ history.time }}</td>
+                            <td>{{ history.action }}</td>
+                            <td>{{ history.symbol }}</td>
+                            <td>{{ history.amount }}</td>
                         </tr>
                     {% else %}
                         <tr>
-                            <td colspan="2">No stock found</td>
+                            <td colspan="2">No history found</td>
                         </tr>
                     {% endif %}
                 </tbody>
