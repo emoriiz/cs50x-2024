@@ -240,9 +240,12 @@ def register():
             "username"), generate_password_hash(request.form.get("password")))
 
         # after registration log the user in
-        result = db.execute(
-            "SELECT id FROM users WHERE username = ?", request.form.get("username"))
-        session["user_id"] = result[0][0]
+        rows = db.execute(
+            "SELECT * FROM users WHERE username = ?", request.form.get("username")
+        )
+
+        # Remember which user has logged in
+        session["user_id"] = rows[0]["id"]
 
         # Redirect user to home page
         return redirect("/")
