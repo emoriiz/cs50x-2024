@@ -22,14 +22,20 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for stock_info in stocks_info %}
+                    {% if stocks_info %}
+                        {% for stock_info in stocks_info %}
+                            <tr>
+                                <td>{{ stock_info['symbol'] }}</td>
+                                <td>{{ stock_info['amount'] }}</td>
+                                <td>{{ '{:,.2f}'.format(stock_info['latestPrice']) }}</td>
+                                <td>{{ '{:,.2f}'.format(stock_info['totalValue']) }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
                         <tr>
-                            <td>{{ stock_info['symbol'] }}</td>
-                            <td>{{ stock_info['amount'] }}</td>
-                            <td>{{ '{:,.2f}'.format(stock_info['latestPrice']) }}</td>
-                            <td>{{ '{:,.2f}'.format(stock_info['totalValue']) }}</td>
+                            <td colspan="2">You have no stocks</td>
                         </tr>
-                    {% endfor %}
+                    {% endif %}
                 </tbody>
             </table>
         </div>
