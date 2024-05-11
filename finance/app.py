@@ -126,7 +126,7 @@ def buy():
 def history():
     """Show history of transactions"""
     # query the users history from the database
-    result_history = db.execute("SELECT * FROM history WHERE user_id = ?", session["user_id"])
+    result_history = db.execute("SELECT * FROM history WHERE user_id = ? ORDER BY time", session["user_id"])
     # return the template with the history
     return render_template("history.html", history=result_history)
 
