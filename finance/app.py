@@ -280,6 +280,8 @@ def sell():
             # if the user selled all stocks of a typ, delete the row in portfolio
             if user_new_amount == 0:
                 db.execute("DELETE FROM portfolio WHERE user_id = ? and symbol = ?", session["user_id"], stock_symbol)
+            # Insert trade in history table
+            db.execute("INSERT INTO history (user_id , action, symbol, amount, current_price, total_price) VALUES (?, 'sell', ?, ?, ?, ?)", session["user_id"], stock_symbol, int(request.form.get("amount_sell")), result["price"], sell_price)
             # Redirect user to home page
             return redirect("/")
         # if the user does not have this share in their portfolio, add a new line to the database
