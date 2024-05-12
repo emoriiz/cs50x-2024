@@ -198,6 +198,8 @@ def quote():
         if not request.form.get("symbol"):
             return apology("input a symbol", 400)
         result = lookup(request.form.get("symbol"))
+        # Format price
+        result["price"] = usd(stock["price"])
         if not result:
             return apology("stock not found", 400)
         return render_template("quoted.html", result=result)
