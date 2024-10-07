@@ -15,7 +15,7 @@ os.environ['TZ'] = 'Europe/Berlin'
 time.tzset()
 
 
-cs_db_id = "1182c103347080a692aee73a6bf19b66"
+cs_db_id = "1182c103347081c4bed4c7cd9f159d5f"
 itsec_db_id = "123"
 algodat_db_id = "456"
 dbsysteme_db_id = "789"
