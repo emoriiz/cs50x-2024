@@ -23,11 +23,9 @@ presandkomm_db_id = "246"
 netz_db_id = "369"
 
 
-# output_folder = "/container_data/images"  # Folder for images in the Docker container on Raspberry Pi
-output_folder = "./images"  # Folder for images in the Docker container in Codespace
+output_folder = "/container_data/images"  # Folder for images in the Docker container on Raspberry Pi
 
-# log_file = "/container_data/logs/notion_pdf_automation_log.txt"  #  Log file in the Docker container on Raspberry Pi
-log_file = "./notion_pdf_automation_log.txt"  #  Log file in the Docker container in Coespace
+log_file = "/container_data/logs/notion_pdf_automation_log.txt"  #  Log file in the Docker container on Raspberry Pi
 
 
 
