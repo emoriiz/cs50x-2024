@@ -2,12 +2,12 @@
 #### Video Demo: [Notion PDF Automation](https://youtu.be/AYmgxta8uK8)
 #### Description:
 
-## Overview:
+## Overview
 In the first two semesters of my computer science degree, I manually copied the headings after each lecture and took screenshots of the slides to paste them into Notion. I didn't want to have a complete PDF in Notion so that I could insert notes in the middle. So I wanted to automate this, or at least automate it as much as possible.
 
 For the final projekt of CS50 I have written a web application in Python with Flask that extracts and saves the slides as images for lecture slides. It also extracts the headings and uses the Notion API to create a Notion page and insert the headings on the page. The application runs in a Docker container on my Raspberry Pi.
 
-## Files:
+## Files
 ### app.py
 The packages and libraries are imported at the beginning of the `app.py` file. My local time zone is also defined in the first lines. In addition, the database id's for the Notion databases are defined for the individual modules. In addition, the paths for the output folder and the log files are written in variables. After that the functions are written which will be explained in the following.
 
