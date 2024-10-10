@@ -1,5 +1,5 @@
 # Notion PDF Automation
-#### [Video Demo](https://youtu.be/AYmgxta8uK8)
+#### Video Demo: [Notion PDF Automation](https://youtu.be/AYmgxta8uK8)
 #### Description:
 TODO
 
