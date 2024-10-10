@@ -17,8 +17,8 @@ For the final projekt of CS50 I have written a web application in Python with Fl
 > Dockerfile
 
 
-> requirements
-
+> requirements.txt
+This file contains the packages required for the app.py file to run. The file Dockerfile defines that the reqirements.txt is copied into the Docker container and the packages contained therein are installed.
 
 > dockerinfo.txt
 This file is actually only for me so that I know which command I can use to build and execute the Docker container. Also, in case I want to run the container on another system, so that the permissions for the folders are correct.
