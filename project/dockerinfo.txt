@@ -1,6 +1,7 @@
 # On Raspberry Pi
 sudo docker build --build-arg UID=$(id -u nico) --build-arg GID=$(id -g nico) -t notion_pdf_automation .
 
+
 # On Raspberry Pi
 sudo docker run -d \
   --name notion_pdf_automation \
@@ -9,6 +10,7 @@ sudo docker run -d \
   -v /home/nico/Lokal/Logs:/container_data/logs \
   -v /home/nico/OneDrive/Notion_PDF_Automation:/container_data/images \
   notion_pdf_automation
+
 
 # On Raspberry Pi
 sudo chown -R nico:nico /home/nico/Lokal/Logs
