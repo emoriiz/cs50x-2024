@@ -2,8 +2,9 @@
 FROM python:3.9-slim
 
 # Setze build-time Argumente für User und Group ID
-ARG UID=1000
 ARG GID=1000
+ARG UID=1000
+
 
 # Erstelle eine Gruppe und einen Benutzer mit den übergebenen UID und GID
 RUN groupadd -g ${GID} appgroup && \
