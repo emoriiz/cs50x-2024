@@ -37,7 +37,7 @@ The button click is controlled by JavaScript, whereby the PDF and the module are
 ### Dockerfile
 The Docker creates a lightweight Python container image that can be run on a Raspberry Pi (armv7). It starts by using a Python 3.9 slim image. First, build arguments for the user and group ID (UID and GID) are defined to create a new user (appuser) and group (appgroup) in the container.
 
-The working directory in the container is set to /app, into which the required files are copied. First, the requirements.txt file is copied in and the Python dependencies contained therein are installed with pip. In addition, the poppler utilities required for processing PDF files are installed.
+The working directory in the container is set to /app, into which the required files are copied. First, the `requirements.txt` file is copied in and the Python dependencies contained therein are installed with pip. In addition, the poppler utilities required for processing PDF files are installed.
 
 A directory /container_data/logs is created to store log files and the access rights for the user appuser are set correctly. It is then ensured that appuser has complete control over the /app directory.
 
