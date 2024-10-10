@@ -15,17 +15,23 @@ Let's start with the routes. If the page is called with get then the `index.html
 
 If all the required data is available, the current date is saved in the format “day-month-year” and the time at which the process starts is recorded in order to calculate the runtime of the operation later. In addition, a log file is opened in the specified directory in which the course of the process is documented. The time when the automation was started is logged and the Notion secret is retrieved via the form in order to perform authentication with the Notion client.
 
-Based on the selected module, the corresponding database ID is determined in the check_which_module_selected function and also written to the log file. The uploaded PDF file and the file name are then logged in the log file and the content of the PDF is read as byte data.
+Based on the selected module, the corresponding database ID is determined in the `check_which_module_selected` function and also written to the log file. The uploaded PDF file and the file name are then logged in the log file and the content of the PDF is read as byte data.
 
-The PDF is opened with the PyMuPDF library and the headings are extracted from each page of the PDF using the add_headings_to_objects function. These headings are formatted as notion blocks and saved in an array. The log file records which headings were extracted from which page of the PDF. If a page does not contain a heading, this is also noted.
+The PDF is opened with the PyMuPDF library and the headings are extracted from each page of the PDF using the `add_headings_to_objects` function. These headings are formatted as notion blocks and saved in an array. The log file records which headings were extracted from which page of the PDF. If a page does not contain a heading, this is also noted.
 
-In addition, all pages of the PDF are converted into images and saved in a directory. The save_images_to_folder function is used for this, which saves the pages as PNG files in the output directory. If the directory does not exist, it is created automatically.
+In addition, all pages of the PDF are converted into images and saved in a directory. The `save_images_to_folde` function is used for this, which saves the pages as PNG files in the output directory. If the directory does not exist, it is created automatically.
 
 Finally, the function `create_notion_page` is called, which creates a new page in the corresponding Notion database. This page contains the previously extracted headings as notion blocks as well as meta information such as the module and the creation date of the lecture. The runtime of the entire operation is calculated and recorded in the log. As soon as the process is complete, the log file is closed and the original page is rendered again.
 
 
 ### index.html
+The HTML code describes a web interface for Notion PDF automation. The basic structure consists of a form that allows the user to select a module, upload a PDF file and enter the Notion API secret. The page uses Bootstrap for layout and styling.
 
+The head section contains the bootstrap links for styling and the Notion favicon. The style section defines the design for the page, including a centered layout, a colored background area and specific styles for the buttons and form elements.
+
+The content of the page is structured in the body. There is a heading “Notion PDF Automation” and a central form consisting of three input fields: a drop-down menu for module selection, a file upload field for the PDF lecture notes and an input field for the Notion API secret. A button allows the form to be submitted.
+
+The button click is controlled by JavaScript, whereby the PDF and the module are validated. After submitting the form, the interface is hidden and a loading indicator is shown until the action is completed. If everything is successful, the form is reset and the interface is shown again.
 
 
 ### Dockerfile
