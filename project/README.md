@@ -19,6 +19,9 @@ Based on the selected module, the corresponding database ID is determined in the
 
 The PDF is opened with the PyMuPDF library and the headings are extracted from each page of the PDF using the add_headings_to_objects function. These headings are formatted as notion blocks and saved in an array. The log file records which headings were extracted from which page of the PDF. If a page does not contain a heading, this is also noted.
 
+In addition, all pages of the PDF are converted into images and saved in a directory. The save_images_to_folder function is used for this, which saves the pages as PNG files in the output directory. If the directory does not exist, it is created automatically.
+
+Finally, the function `create_notion_page` is called, which creates a new page in the corresponding Notion database. This page contains the previously extracted headings as notion blocks as well as meta information such as the module and the creation date of the lecture. The runtime of the entire operation is calculated and recorded in the log. As soon as the process is complete, the log file is closed and the original page is rendered again.
 
 
 ### index.html
