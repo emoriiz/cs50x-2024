@@ -41,7 +41,7 @@ The working directory in the container is set to /app, into which the required f
 
 A directory /container_data/logs is created to store log files and the access rights for the user appuser are set correctly. It is then ensured that appuser has complete control over the /app directory.
 
-The container exposes port 5000 so that the Flask app can access it. Finally, the user is changed to appuser and the Flask application is started with the python app.py command.
+The container exposes port 5000 so that the Flask app can access it. Finally, the user is changed to appuser and the Flask application is started.
 
 
 ### requirements.txt
