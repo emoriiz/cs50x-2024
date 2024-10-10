@@ -6,7 +6,19 @@
 For the final projekt of CS50 I have written a web application in Python with Flask that extracts and saves the slides as images for lecture slides. It also extracts the headings and uses the Notion API to create a Notion page and insert the headings on the page. The application runs in a Docker container on my Raspberry Pi.
 
 ## Files:
+> app.py
 
+
+> index.html
+
+
+> Dockerfile
+
+
+> requirements
+
+
+> dockerinfo.txt
 
 
 TODO
