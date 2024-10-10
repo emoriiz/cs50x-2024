@@ -1,4 +1,4 @@
-# Passendes Python-Image (für Raspberry Pi, verwende armv7-Images)
+# Python-Image (für Raspberry Pi, verwende armv7-Images)
 FROM python:3.9-slim
 
 # Setze build-time Argumente für User und Group ID
