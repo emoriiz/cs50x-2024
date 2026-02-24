@@ -1,0 +1,2 @@
+# CS50X-2024
+CS50x ist ein Online-Einführungskurs der Harvard University in Informatik, in dem ich 2024 Kenntnisse in algorithmischem Denken, Datenstrukturen und Speicherverwaltung sowie praktische Programmiererfahrung in C, Python, SQL und Web-Technologien (HTML, CSS, JavaScript, Flask) durch anspruchsvolle Problemsets und ein eigenständiges Abschlussprojekt erworben habe.
